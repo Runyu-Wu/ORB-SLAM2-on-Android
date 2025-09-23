@@ -1,0 +1,68 @@
+<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:opencv="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent">
+
+    <org.opencv.android.JavaCameraView
+        android:id="@+id/tutorial1_activity_java_surface_view"
+        android:layout_width="1000dp"
+        android:layout_height="match_parent"
+        android:scaleX="4"
+        android:scaleY="4"
+        android:visibility="gone"
+        opencv:camera_id="any"
+        opencv:show_fps="true" />
+
+    <!--    <android.opengl.GLSurfaceView-->
+    <!--        android:layout_width="fill_parent"-->
+    <!--        android:layout_height="fill_parent"-->
+    <!--        android:id="@+id/glSurfaceView"-->
+    <!--        />-->
+
+    <!--    <TextView-->
+    <!--        android:id="@+id/myTextView"-->
+    <!--        android:layout_width="wrap_content"-->
+    <!--        android:layout_height="wrap_content"-->
+    <!--        android:layout_margin="20dip"-->
+    <!--        android:text=""-->
+    <!--        android:textSize="16sp"-->
+    <!--        android:textStyle="bold" />-->
+    <!--    <SeekBar-->
+    <!--        android:id="@+id/mySeekBar"-->
+    <!--        android:layout_width="fill_parent"-->
+    <!--        android:layout_height="wrap_content" />-->
+
+    <TextView
+        android:id="@+id/FPSTextView"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginLeft="100dp"
+        android:layout_marginTop="50dp"
+        android:rotation="90"
+        android:text=""
+        android:textColor="#FF0000"
+        android:textSize="16sp"
+        android:textStyle="bold" />
+
+    <TextView
+        android:id="@+id/StateTextView"
+        android:layout_width="match_parent"
+        android:layout_height="210dp"
+        android:layout_gravity="center_vertical"
+        android:gravity="top"
+        android:textSize="16sp"
+        android:textStyle="bold" />
+
+    <!--    <TextView-->
+<!--        android:layout_width="match_parent"-->
+<!--        android:layout_height="match_parent"-->
+<!--        android:layout_marginLeft="200dp"-->
+<!--        android:layout_marginTop="150dp"-->
+<!--        android:text="12123"-->
+<!--        android:textSize="16sp"-->
+<!--        android:textStyle="bold"-->
+<!--        android:visibility="visible"-->
+<!--        android:rotation="20"/>-->
+
+</FrameLayout>

@@ -1,0 +1,7 @@
+Executable : /home/leador/Android/Sdk/cmake/3.10.2.4988404/bin/ninja
+arguments : 
+-C
+/home/leador/androidSLAMProjectExample/ORB-SLAM2-based-AR-on-Android-master/app/.cxx/cmake/release/arm64-v8a
+native-lib
+jvmArgs : 
+

@@ -1,0 +1,437 @@
+CMAKE SERVER: 
+
+CMAKE SERVER: [== "CMake Server" ==[
+
+CMAKE SERVER: {"supportedProtocolVersions":[{"isExperimental":true,"major":1,"minor":1}],"type":"hello"}
+
+CMAKE SERVER: ]== "CMake Server" ==]
+
+CMAKE SERVER: [== "CMake Server" ==[
+
+CMAKE SERVER: {
+  "type": "handshake",
+  "cookie": "gradle-cmake-cookie",
+  "protocolVersion": {
+    "isExperimental": true,
+    "major": 1,
+    "minor": 1
+  },
+  "sourceDirectory": "/home/leador/androidSLAMProjectExample/ORB-SLAM2-based-AR-on-Android-master/app",
+  "buildDirectory": "/home/leador/androidSLAMProjectExample/ORB-SLAM2-based-AR-on-Android-master/app/.cxx/cmake/debug/arm64-v8a",
+  "generator": "Ninja"
+}
+
+CMAKE SERVER: ]== "CMake Server" ==]
+
+CMAKE SERVER: 
+
+CMAKE SERVER: [== "CMake Server" ==[
+
+CMAKE SERVER: {"cookie":"gradle-cmake-cookie","inReplyTo":"handshake","type":"reply"}
+
+CMAKE SERVER: ]== "CMake Server" ==]
+
+CMAKE SERVER: [== "CMake Server" ==[
+
+CMAKE SERVER: {
+  "type": "configure",
+  "cacheArguments": [
+    "",
+    "-DCMAKE_CXX_FLAGS\u003d-std\u003dc++11 -frtti -fexceptions -fopenmp",
+    "-DCMAKE_FIND_ROOT_PATH\u003d/home/leador/androidSLAMProjectExample/ORB-SLAM2-based-AR-on-Android-master/app/.cxx/cmake/debug/prefab/arm64-v8a/prefab",
+    "-DCMAKE_BUILD_TYPE\u003dDebug",
+    "-DCMAKE_TOOLCHAIN_FILE\u003d/home/leador/Android/Sdk/ndk/21.1.6352462/build/cmake/android.toolchain.cmake",
+    "-DANDROID_ABI\u003darm64-v8a",
+    "-DANDROID_NDK\u003d/home/leador/Android/Sdk/ndk/21.1.6352462",
+    "-DANDROID_PLATFORM\u003dandroid-29",
+    "-DCMAKE_ANDROID_ARCH_ABI\u003darm64-v8a",
+    "-DCMAKE_ANDROID_NDK\u003d/home/leador/Android/Sdk/ndk/21.1.6352462",
+    "-DCMAKE_EXPORT_COMPILE_COMMANDS\u003dON",
+    "-DCMAKE_LIBRARY_OUTPUT_DIRECTORY\u003d/home/leador/androidSLAMProjectExample/ORB-SLAM2-based-AR-on-Android-master/app/build/intermediates/cmake/debug/obj/arm64-v8a",
+    "-DCMAKE_MAKE_PROGRAM\u003d/home/leador/Android/Sdk/cmake/3.10.2.4988404/bin/ninja",
+    "-DCMAKE_SYSTEM_NAME\u003dAndroid",
+    "-DCMAKE_SYSTEM_VERSION\u003d29"
+  ]
+}
+
+CMAKE SERVER: ]== "CMake Server" ==]
+
+CMAKE SERVER: 
+
+CMAKE SERVER: [== "CMake Server" ==[
+
+CMAKE SERVER: {"cookie":"","inReplyTo":"configure","message":"Check for working C compiler: /home/leador/Android/Sdk/ndk/21.1.6352462/toolchains/llvm/prebuilt/linux-x86_64/bin/clang","type":"message"}
+
+CMAKE SERVER: ]== "CMake Server" ==]
+
+CMAKE SERVER: Check for working C compiler: /home/leador/Android/Sdk/ndk/21.1.6352462/toolchains/llvm/prebuilt/linux-x86_64/bin/clang
+CMAKE SERVER: Check for working C compiler: /home/leador/Android/Sdk/ndk/21.1.6352462/toolchains/llvm/prebuilt/linux-x86_64/bin/clang
+CMAKE SERVER: 
+
+CMAKE SERVER: [== "CMake Server" ==[
+
+CMAKE SERVER: {"cookie":"","inReplyTo":"configure","progressCurrent":33,"progressMaximum":1000,"progressMessage":"Configuring","progressMinimum":0,"type":"progress"}
+
+CMAKE SERVER: ]== "CMake Server" ==]
+
+CMAKE SERVER: 
+
+CMAKE SERVER: [== "CMake Server" ==[
+
+CMAKE SERVER: {"cookie":"","inReplyTo":"configure","message":"Check for working C compiler: /home/leador/Android/Sdk/ndk/21.1.6352462/toolchains/llvm/prebuilt/linux-x86_64/bin/clang -- works","type":"message"}
+
+CMAKE SERVER: ]== "CMake Server" ==]
+
+CMAKE SERVER: Check for working C compiler: /home/leador/Android/Sdk/ndk/21.1.6352462/toolchains/llvm/prebuilt/linux-x86_64/bin/clang -- works
+CMAKE SERVER: Check for working C compiler: /home/leador/Android/Sdk/ndk/21.1.6352462/toolchains/llvm/prebuilt/linux-x86_64/bin/clang -- works
+CMAKE SERVER: 
+
+CMAKE SERVER: [== "CMake Server" ==[
+
+CMAKE SERVER: {"cookie":"","inReplyTo":"configure","message":"Detecting C compiler ABI info","type":"message"}
+
+CMAKE SERVER: ]== "CMake Server" ==]
+
+CMAKE SERVER: Detecting C compiler ABI info
+CMAKE SERVER: Detecting C compiler ABI info
+CMAKE SERVER: 
+
+CMAKE SERVER: [== "CMake Server" ==[
+
+CMAKE SERVER: {"cookie":"","inReplyTo":"configure","progressCurrent":65,"progressMaximum":1000,"progressMessage":"Configuring","progressMinimum":0,"type":"progress"}
+
+CMAKE SERVER: ]== "CMake Server" ==]
+
+CMAKE SERVER: 
+
+CMAKE SERVER: [== "CMake Server" ==[
+
+CMAKE SERVER: {"cookie":"","inReplyTo":"configure","message":"Detecting C compiler ABI info - done","type":"message"}
+
+CMAKE SERVER: ]== "CMake Server" ==]
+
+CMAKE SERVER: Detecting C compiler ABI info - done
+CMAKE SERVER: Detecting C compiler ABI info - done
+CMAKE SERVER: 
+
+CMAKE SERVER: [== "CMake Server" ==[
+
+CMAKE SERVER: {"cookie":"","inReplyTo":"configure","message":"Detecting C compile features","type":"message"}
+
+CMAKE SERVER: ]== "CMake Server" ==]
+
+CMAKE SERVER: Detecting C compile features
+CMAKE SERVER: Detecting C compile features
+CMAKE SERVER: 
+
+CMAKE SERVER: [== "CMake Server" ==[
+
+CMAKE SERVER: {"cookie":"","inReplyTo":"configure","progressCurrent":96,"progressMaximum":1000,"progressMessage":"Configuring","progressMinimum":0,"type":"progress"}
+
+CMAKE SERVER: ]== "CMake Server" ==]
+
+CMAKE SERVER: 
+
+CMAKE SERVER: [== "CMake Server" ==[
+
+CMAKE SERVER: {"cookie":"","inReplyTo":"configure","progressCurrent":126,"progressMaximum":1000,"progressMessage":"Configuring","progressMinimum":0,"type":"progress"}
+
+CMAKE SERVER: ]== "CMake Server" ==]
+
+CMAKE SERVER: 
+
+CMAKE SERVER: [== "CMake Server" ==[
+
+CMAKE SERVER: {"cookie":"","inReplyTo":"configure","progressCurrent":155,"progressMaximum":1000,"progressMessage":"Configuring","progressMinimum":0,"type":"progress"}
+
+CMAKE SERVER: ]== "CMake Server" ==]
+
+CMAKE SERVER: 
+
+CMAKE SERVER: [== "CMake Server" ==[
+
+CMAKE SERVER: {"cookie":"","inReplyTo":"configure","message":"Detecting C compile features - done","type":"message"}
+
+CMAKE SERVER: ]== "CMake Server" ==]
+
+CMAKE SERVER: Detecting C compile features - done
+CMAKE SERVER: Detecting C compile features - done
+CMAKE SERVER: 
+
+CMAKE SERVER: [== "CMake Server" ==[
+
+CMAKE SERVER: {"cookie":"","inReplyTo":"configure","message":"Check for working CXX compiler: /home/leador/Android/Sdk/ndk/21.1.6352462/toolchains/llvm/prebuilt/linux-x86_64/bin/clang++","type":"message"}
+
+CMAKE SERVER: ]== "CMake Server" ==]
+
+CMAKE SERVER: Check for working CXX compiler: /home/leador/Android/Sdk/ndk/21.1.6352462/toolchains/llvm/prebuilt/linux-x86_64/bin/clang++
+CMAKE SERVER: Check for working CXX compiler: /home/leador/Android/Sdk/ndk/21.1.6352462/toolchains/llvm/prebuilt/linux-x86_64/bin/clang++
+CMAKE SERVER: 
+
+CMAKE SERVER: [== "CMake Server" ==[
+
+CMAKE SERVER: {"cookie":"","inReplyTo":"configure","progressCurrent":184,"progressMaximum":1000,"progressMessage":"Configuring","progressMinimum":0,"type":"progress"}
+
+CMAKE SERVER: ]== "CMake Server" ==]
+
+CMAKE SERVER: 
+
+CMAKE SERVER: [== "CMake Server" ==[
+
+CMAKE SERVER: {"cookie":"","inReplyTo":"configure","message":"Check for working CXX compiler: /home/leador/Android/Sdk/ndk/21.1.6352462/toolchains/llvm/prebuilt/linux-x86_64/bin/clang++ -- works","type":"message"}
+
+CMAKE SERVER: ]== "CMake Server" ==]
+
+CMAKE SERVER: Check for working CXX compiler: /home/leador/Android/Sdk/ndk/21.1.6352462/toolchains/llvm/prebuilt/linux-x86_64/bin/clang++ -- works
+CMAKE SERVER: Check for working CXX compiler: /home/leador/Android/Sdk/ndk/21.1.6352462/toolchains/llvm/prebuilt/linux-x86_64/bin/clang++ -- works
+CMAKE SERVER: 
+
+CMAKE SERVER: [== "CMake Server" ==[
+
+CMAKE SERVER: {"cookie":"","inReplyTo":"configure","message":"Detecting CXX compiler ABI info","type":"message"}
+
+CMAKE SERVER: ]== "CMake Server" ==]
+
+CMAKE SERVER: Detecting CXX compiler ABI info
+CMAKE SERVER: Detecting CXX compiler ABI info
+CMAKE SERVER: 
+
+CMAKE SERVER: [== "CMake Server" ==[
+
+CMAKE SERVER: {"cookie":"","inReplyTo":"configure","progressCurrent":211,"progressMaximum":1000,"progressMessage":"Configuring","progressMinimum":0,"type":"progress"}
+
+CMAKE SERVER: ]== "CMake Server" ==]
+
+CMAKE SERVER: 
+
+CMAKE SERVER: [== "CMake Server" ==[
+
+CMAKE SERVER: {"cookie":"","inReplyTo":"configure","message":"Detecting CXX compiler ABI info - done","type":"message"}
+
+CMAKE SERVER: ]== "CMake Server" ==]
+
+CMAKE SERVER: Detecting CXX compiler ABI info - done
+CMAKE SERVER: Detecting CXX compiler ABI info - done
+CMAKE SERVER: 
+
+CMAKE SERVER: [== "CMake Server" ==[
+
+CMAKE SERVER: {"cookie":"","inReplyTo":"configure","message":"Detecting CXX compile features","type":"message"}
+
+CMAKE SERVER: ]== "CMake Server" ==]
+
+CMAKE SERVER: Detecting CXX compile features
+CMAKE SERVER: Detecting CXX compile features
+CMAKE SERVER: 
+
+CMAKE SERVER: [== "CMake Server" ==[
+
+CMAKE SERVER: {"cookie":"","inReplyTo":"configure","progressCurrent":237,"progressMaximum":1000,"progressMessage":"Configuring","progressMinimum":0,"type":"progress"}
+
+CMAKE SERVER: ]== "CMake Server" ==]
+
+CMAKE SERVER: 
+
+CMAKE SERVER: [== "CMake Server" ==[
+
+CMAKE SERVER: {"cookie":"","inReplyTo":"configure","progressCurrent":262,"progressMaximum":1000,"progressMessage":"Configuring","progressMinimum":0,"type":"progress"}
+
+CMAKE SERVER: ]== "CMake Server" ==]
+
+CMAKE SERVER: 
+
+CMAKE SERVER: [== "CMake Server" ==[
+
+CMAKE SERVER: {"cookie":"","inReplyTo":"configure","progressCurrent":287,"progressMaximum":1000,"progressMessage":"Configuring","progressMinimum":0,"type":"progress"}
+
+CMAKE SERVER: ]== "CMake Server" ==]
+
+CMAKE SERVER: 
+
+CMAKE SERVER: [== "CMake Server" ==[
+
+CMAKE SERVER: {"cookie":"","inReplyTo":"configure","progressCurrent":311,"progressMaximum":1000,"progressMessage":"Configuring","progressMinimum":0,"type":"progress"}
+
+CMAKE SERVER: ]== "CMake Server" ==]
+
+CMAKE SERVER: 
+
+CMAKE SERVER: [== "CMake Server" ==[
+
+CMAKE SERVER: {"cookie":"","inReplyTo":"configure","message":"Detecting CXX compile features - done","type":"message"}
+
+CMAKE SERVER: ]== "CMake Server" ==]
+
+CMAKE SERVER: Detecting CXX compile features - done
+CMAKE SERVER: Detecting CXX compile features - done
+CMAKE SERVER: 
+
+CMAKE SERVER: [== "CMake Server" ==[
+
+CMAKE SERVER: {"cookie":"","inReplyTo":"configure","message":"Performing Test COMPILER_SUPPORTS_CXX11","type":"message"}
+
+CMAKE SERVER: ]== "CMake Server" ==]
+
+CMAKE SERVER: Performing Test COMPILER_SUPPORTS_CXX11
+CMAKE SERVER: Performing Test COMPILER_SUPPORTS_CXX11
+CMAKE SERVER: 
+
+CMAKE SERVER: [== "CMake Server" ==[
+
+CMAKE SERVER: {"cookie":"","inReplyTo":"configure","progressCurrent":334,"progressMaximum":1000,"progressMessage":"Configuring","progressMinimum":0,"type":"progress"}
+
+CMAKE SERVER: ]== "CMake Server" ==]
+
+CMAKE SERVER: 
+
+CMAKE SERVER: [== "CMake Server" ==[
+
+CMAKE SERVER: {"cookie":"","inReplyTo":"configure","message":"Performing Test COMPILER_SUPPORTS_CXX11 - Success","type":"message"}
+
+CMAKE SERVER: ]== "CMake Server" ==]
+
+CMAKE SERVER: Performing Test COMPILER_SUPPORTS_CXX11 - Success
+CMAKE SERVER: Performing Test COMPILER_SUPPORTS_CXX11 - Success
+CMAKE SERVER: 
+
+CMAKE SERVER: [== "CMake Server" ==[
+
+CMAKE SERVER: {"cookie":"","inReplyTo":"configure","message":"Performing Test COMPILER_SUPPORTS_CXX0X","type":"message"}
+
+CMAKE SERVER: ]== "CMake Server" ==]
+
+CMAKE SERVER: Performing Test COMPILER_SUPPORTS_CXX0X
+CMAKE SERVER: Performing Test COMPILER_SUPPORTS_CXX0X
+CMAKE SERVER: 
+
+CMAKE SERVER: [== "CMake Server" ==[
+
+CMAKE SERVER: {"cookie":"","inReplyTo":"configure","progressCurrent":356,"progressMaximum":1000,"progressMessage":"Configuring","progressMinimum":0,"type":"progress"}
+
+CMAKE SERVER: ]== "CMake Server" ==]
+
+CMAKE SERVER: 
+
+CMAKE SERVER: [== "CMake Server" ==[
+
+CMAKE SERVER: {"cookie":"","inReplyTo":"configure","message":"Performing Test COMPILER_SUPPORTS_CXX0X - Success","type":"message"}
+
+CMAKE SERVER: ]== "CMake Server" ==]
+
+CMAKE SERVER: Performing Test COMPILER_SUPPORTS_CXX0X - Success
+CMAKE SERVER: Performing Test COMPILER_SUPPORTS_CXX0X - Success
+CMAKE SERVER: 
+
+CMAKE SERVER: [== "CMake Server" ==[
+
+CMAKE SERVER: {"cookie":"","inReplyTo":"configure","message":"Found OpenCV: /home/leador/opencv-4.5.3/OpenCV-android-sdk (found version \"4.5.3\") ","type":"message"}
+
+CMAKE SERVER: ]== "CMake Server" ==]
+
+CMAKE SERVER: Found OpenCV: /home/leador/opencv-4.5.3/OpenCV-android-sdk (found version "4.5.3") 
+CMAKE SERVER: Found OpenCV: /home/leador/opencv-4.5.3/OpenCV-android-sdk (found version "4.5.3") 
+CMAKE SERVER: 
+
+CMAKE SERVER: [== "CMake Server" ==[
+
+CMAKE SERVER: {"cookie":"","inReplyTo":"configure","message":"Configured OpenCV include directories: /home/leador/opencv-4.5.3/OpenCV-android-sdk/sdk/native/jni/include","type":"message"}
+
+CMAKE SERVER: ]== "CMake Server" ==]
+
+CMAKE SERVER: Configured OpenCV include directories: /home/leador/opencv-4.5.3/OpenCV-android-sdk/sdk/native/jni/include
+CMAKE SERVER: Configured OpenCV include directories: /home/leador/opencv-4.5.3/OpenCV-android-sdk/sdk/native/jni/include
+CMAKE SERVER: 
+
+CMAKE SERVER: [== "CMake Server" ==[
+
+CMAKE SERVER: {"cookie":"","inReplyTo":"configure","message":"Configured OpenCV libraries: opencv_calib3d;opencv_core;opencv_dnn;opencv_features2d;opencv_flann;opencv_gapi;opencv_highgui;opencv_imgcodecs;opencv_imgproc;opencv_ml;opencv_objdetect;opencv_photo;opencv_stitching;opencv_video;opencv_videoio","type":"message"}
+
+CMAKE SERVER: ]== "CMake Server" ==]
+
+CMAKE SERVER: Configured OpenCV libraries: opencv_calib3d;opencv_core;opencv_dnn;opencv_features2d;opencv_flann;opencv_gapi;opencv_highgui;opencv_imgcodecs;opencv_imgproc;opencv_ml;opencv_objdetect;opencv_photo;opencv_stitching;opencv_video;opencv_videoio
+CMAKE SERVER: Configured OpenCV libraries: opencv_calib3d;opencv_core;opencv_dnn;opencv_features2d;opencv_flann;opencv_gapi;opencv_highgui;opencv_imgcodecs;opencv_imgproc;opencv_ml;opencv_objdetect;opencv_photo;opencv_stitching;opencv_video;opencv_videoio
+CMAKE SERVER: 
+
+CMAKE SERVER: [== "CMake Server" ==[
+
+CMAKE SERVER: {"cookie":"","inReplyTo":"configure","progressCurrent":1000,"progressMaximum":1000,"progressMessage":"Configuring","progressMinimum":0,"type":"progress"}
+
+CMAKE SERVER: ]== "CMake Server" ==]
+
+CMAKE SERVER: 
+
+CMAKE SERVER: [== "CMake Server" ==[
+
+CMAKE SERVER: {"cookie":"","inReplyTo":"configure","message":"Configuring done","type":"message"}
+
+CMAKE SERVER: ]== "CMake Server" ==]
+
+CMAKE SERVER: Configuring done
+CMAKE SERVER: Configuring done
+CMAKE SERVER: 
+
+CMAKE SERVER: [== "CMake Server" ==[
+
+CMAKE SERVER: {"cookie":"","inReplyTo":"configure","type":"reply"}
+
+CMAKE SERVER: ]== "CMake Server" ==]
+
+CMAKE SERVER: [== "CMake Server" ==[
+
+CMAKE SERVER: {"type":"compute"}
+
+CMAKE SERVER: ]== "CMake Server" ==]
+
+CMAKE SERVER: 
+
+CMAKE SERVER: [== "CMake Server" ==[
+
+CMAKE SERVER: {"cookie":"","inReplyTo":"compute","progressCurrent":1000,"progressMaximum":1000,"progressMessage":"Generating","progressMinimum":0,"type":"progress"}
+
+CMAKE SERVER: ]== "CMake Server" ==]
+
+CMAKE SERVER: 
+
+CMAKE SERVER: [== "CMake Server" ==[
+
+CMAKE SERVER: {"cookie":"","inReplyTo":"compute","message":"Generating done","type":"message"}
+
+CMAKE SERVER: ]== "CMake Server" ==]
+
+CMAKE SERVER: Generating done
+CMAKE SERVER: 
+
+CMAKE SERVER: [== "CMake Server" ==[
+
+CMAKE SERVER: {"cookie":"","inReplyTo":"compute","type":"reply"}
+
+CMAKE SERVER: ]== "CMake Server" ==]
+
+CMAKE SERVER: [== "CMake Server" ==[
+
+CMAKE SERVER: {"type":"cmakeInputs"}
+
+CMAKE SERVER: ]== "CMake Server" ==]
+
+CMAKE SERVER: 
+
+CMAKE SERVER: [== "CMake Server" ==[
+
+CMAKE SERVER: {"buildFiles":[{"isCMake":true,"isTemporary":false,"sources":["../../../Android/Sdk/cmake/3.10.2.4988404/share/cmake-3.10/Modules/CMakeDetermineSystem.cmake","../../../Android/Sdk/cmake/3.10.2.4988404/share/cmake-3.10/Modules/Platform/Android-Determine.cmake","../../../Android/Sdk/cmake/3.10.2.4988404/share/cmake-3.10/Modules/CMakeSystem.cmake.in","../../../Android/Sdk/cmake/3.10.2.4988404/share/cmake-3.10/Modules/CMakeSystemSpecificInitialize.cmake","../../../Android/Sdk/cmake/3.10.2.4988404/share/cmake-3.10/Modules/Platform/Android-Initialize.cmake","../../../Android/Sdk/cmake/3.10.2.4988404/share/cmake-3.10/Modules/CMakeDetermineCCompiler.cmake","../../../Android/Sdk/cmake/3.10.2.4988404/share/cmake-3.10/Modules/CMakeDetermineCompiler.cmake","../../../Android/Sdk/cmake/3.10.2.4988404/share/cmake-3.10/Modules/Platform/Android-Determine-C.cmake","../../../Android/Sdk/cmake/3.10.2.4988404/share/cmake-3.10/Modules/Platform/Android/Determine-Compiler.cmake","../../../Android/Sdk/cmake/3.10.2.4988404/share/cmake-3.10/Modules/CMakeFindBinUtils.cmake","../../../Android/Sdk/cmake/3.10.2.4988404/share/cmake-3.10/Modules/Compiler/Clang-FindBinUtils.cmake","../../../Android/Sdk/cmake/3.10.2.4988404/share/cmake-3.10/Modules/CMakeCCompiler.cmake.in","../../../Android/Sdk/cmake/3.10.2.4988404/share/cmake-3.10/Modules/CMakeDetermineCXXCompiler.cmake","../../../Android/Sdk/cmake/3.10.2.4988404/share/cmake-3.10/Modules/CMakeDetermineCompiler.cmake","../../../Android/Sdk/cmake/3.10.2.4988404/share/cmake-3.10/Modules/Platform/Android-Determine-CXX.cmake","../../../Android/Sdk/cmake/3.10.2.4988404/share/cmake-3.10/Modules/Platform/Android/Determine-Compiler.cmake","../../../Android/Sdk/cmake/3.10.2.4988404/share/cmake-3.10/Modules/CMakeFindBinUtils.cmake","../../../Android/Sdk/cmake/3.10.2.4988404/share/cmake-3.10/Modules/Compiler/Clang-FindBinUtils.cmake","../../../Android/Sdk/cmake/3.10.2.4988404/share/cmake-3.10/Modules/CMakeCXXCompiler.cmake.in","../../../Android/Sdk/cmake/3.10.2.4988404/share/cmake-3.10/Modules/CMakeSystemSpecificInformation.cmake","../../../Android/Sdk/cmake/3.10.2.4988404/share/cmake-3.10/Modules/CMakeGenericSystem.cmake","../../../Android/Sdk/cmake/3.10.2.4988404/share/cmake-3.10/Modules/Platform/Android.cmake","../../../Android/Sdk/cmake/3.10.2.4988404/share/cmake-3.10/Modules/Platform/Linux.cmake","../../../Android/Sdk/cmake/3.10.2.4988404/share/cmake-3.10/Modules/Platform/UnixPaths.cmake","../../../Android/Sdk/cmake/3.10.2.4988404/share/cmake-3.10/Modules/CMakeCInformation.cmake","../../../Android/Sdk/cmake/3.10.2.4988404/share/cmake-3.10/Modules/CMakeLanguageInformation.cmake","../../../Android/Sdk/cmake/3.10.2.4988404/share/cmake-3.10/Modules/Compiler/Clang-C.cmake","../../../Android/Sdk/cmake/3.10.2.4988404/share/cmake-3.10/Modules/Compiler/Clang.cmake","../../../Android/Sdk/cmake/3.10.2.4988404/share/cmake-3.10/Modules/Compiler/CMakeCommonCompilerMacros.cmake","../../../Android/Sdk/cmake/3.10.2.4988404/share/cmake-3.10/Modules/Compiler/GNU.cmake","../../../Android/Sdk/cmake/3.10.2.4988404/share/cmake-3.10/Modules/Compiler/CMakeCommonCompilerMacros.cmake","../../../Android/Sdk/cmake/3.10.2.4988404/share/cmake-3.10/Modules/Platform/Android-Clang-C.cmake","../../../Android/Sdk/cmake/3.10.2.4988404/share/cmake-3.10/Modules/Platform/Android-Clang.cmake","../../../Android/Sdk/cmake/3.10.2.4988404/share/cmake-3.10/Modules/CMakeCommonLanguageInclude.cmake","../../../Android/Sdk/cmake/3.10.2.4988404/share/cmake-3.10/Modules/CMakeTestCCompiler.cmake","../../../Android/Sdk/cmake/3.10.2.4988404/share/cmake-3.10/Modules/CMakeTestCompilerCommon.cmake","../../../Android/Sdk/cmake/3.10.2.4988404/share/cmake-3.10/Modules/CMakeDetermineCompilerABI.cmake","../../../Android/Sdk/cmake/3.10.2.4988404/share/cmake-3.10/Modules/CMakeParseImplicitLinkInfo.cmake","../../../Android/Sdk/cmake/3.10.2.4988404/share/cmake-3.10/Modules/CMakeCCompilerABI.c","../../../Android/Sdk/cmake/3.10.2.4988404/share/cmake-3.10/Modules/CMakeDetermineCompileFeatures.cmake","../../../Android/Sdk/cmake/3.10.2.4988404/share/cmake-3.10/Modules/Internal/FeatureTesting.cmake","../../../Android/Sdk/cmake/3.10.2.4988404/share/cmake-3.10/Modules/Compiler/Clang-C-FeatureTests.cmake","../../../Android/Sdk/cmake/3.10.2.4988404/share/cmake-3.10/Modules/Compiler/Clang-C-FeatureTests.cmake","../../../Android/Sdk/cmake/3.10.2.4988404/share/cmake-3.10/Modules/Compiler/Clang-C-FeatureTests.cmake","../../../Android/Sdk/cmake/3.10.2.4988404/share/cmake-3.10/Modules/CMakeCCompiler.cmake.in","../../../Android/Sdk/cmake/3.10.2.4988404/share/cmake-3.10/Modules/CMakeCXXInformation.cmake","../../../Android/Sdk/cmake/3.10.2.4988404/share/cmake-3.10/Modules/CMakeLanguageInformation.cmake","../../../Android/Sdk/cmake/3.10.2.4988404/share/cmake-3.10/Modules/Compiler/Clang-CXX.cmake","../../../Android/Sdk/cmake/3.10.2.4988404/share/cmake-3.10/Modules/Compiler/Clang.cmake","../../../Android/Sdk/cmake/3.10.2.4988404/share/cmake-3.10/Modules/Platform/Android-Clang-CXX.cmake","../../../Android/Sdk/cmake/3.10.2.4988404/share/cmake-3.10/Modules/Platform/Android-Clang.cmake","../../../Android/Sdk/cmake/3.10.2.4988404/share/cmake-3.10/Modules/CMakeCommonLanguageInclude.cmake","../../../Android/Sdk/cmake/3.10.2.4988404/share/cmake-3.10/Modules/CMakeTestCXXCompiler.cmake","../../../Android/Sdk/cmake/3.10.2.4988404/share/cmake-3.10/Modules/CMakeTestCompilerCommon.cmake","../../../Android/Sdk/cmake/3.10.2.4988404/share/cmake-3.10/Modules/CMakeDetermineCompilerABI.cmake","../../../Android/Sdk/cmake/3.10.2.4988404/share/cmake-3.10/Modules/CMakeParseImplicitLinkInfo.cmake","../../../Android/Sdk/cmake/3.10.2.4988404/share/cmake-3.10/Modules/CMakeCXXCompilerABI.cpp","../../../Android/Sdk/cmake/3.10.2.4988404/share/cmake-3.10/Modules/CMakeDetermineCompileFeatures.cmake","../../../Android/Sdk/cmake/3.10.2.4988404/share/cmake-3.10/Modules/Internal/FeatureTesting.cmake","../../../Android/Sdk/cmake/3.10.2.4988404/share/cmake-3.10/Modules/Compiler/Clang-CXX-FeatureTests.cmake","../../../Android/Sdk/cmake/3.10.2.4988404/share/cmake-3.10/Modules/Compiler/Clang-CXX-TestableFeatures.cmake","../../../Android/Sdk/cmake/3.10.2.4988404/share/cmake-3.10/Modules/Compiler/Clang-CXX-FeatureTests.cmake","../../../Android/Sdk/cmake/3.10.2.4988404/share/cmake-3.10/Modules/Compiler/Clang-CXX-TestableFeatures.cmake","../../../Android/Sdk/cmake/3.10.2.4988404/share/cmake-3.10/Modules/Compiler/Clang-CXX-FeatureTests.cmake","../../../Android/Sdk/cmake/3.10.2.4988404/share/cmake-3.10/Modules/Compiler/Clang-CXX-TestableFeatures.cmake","../../../Android/Sdk/cmake/3.10.2.4988404/share/cmake-3.10/Modules/Compiler/Clang-CXX-FeatureTests.cmake","../../../Android/Sdk/cmake/3.10.2.4988404/share/cmake-3.10/Modules/Compiler/Clang-CXX-TestableFeatures.cmake","../../../Android/Sdk/cmake/3.10.2.4988404/share/cmake-3.10/Modules/CMakeCXXCompiler.cmake.in","../../../Android/Sdk/cmake/3.10.2.4988404/share/cmake-3.10/Modules/CheckCXXCompilerFlag.cmake","../../../Android/Sdk/cmake/3.10.2.4988404/share/cmake-3.10/Modules/CheckCXXSourceCompiles.cmake","../../../Android/Sdk/cmake/3.10.2.4988404/share/cmake-3.10/Modules/CMakeCheckCompilerFlagCommonPatterns.cmake","../../../Android/Sdk/cmake/3.10.2.4988404/share/cmake-3.10/Modules/FindPackageHandleStandardArgs.cmake","../../../Android/Sdk/cmake/3.10.2.4988404/share/cmake-3.10/Modules/FindPackageMessage.cmake"]},{"isCMake":false,"isTemporary":false,"sources":["CMakeLists.txt","../../../Android/Sdk/ndk/21.1.6352462/build/cmake/android.toolchain.cmake","../../../Android/Sdk/ndk/21.1.6352462/build/cmake/platforms.cmake","../../../Android/Sdk/ndk/21.1.6352462/build/cmake/android.toolchain.cmake","../../../opencv-4.5.3/OpenCV-android-sdk/sdk/native/jni/abi-arm64-v8a/OpenCVConfig-version.cmake","../../../opencv-4.5.3/OpenCV-android-sdk/sdk/native/jni/abi-arm64-v8a/OpenCVConfig.cmake","../../../opencv-4.5.3/OpenCV-android-sdk/sdk/native/jni/abi-arm64-v8a/OpenCVModules.cmake","../../../opencv-4.5.3/OpenCV-android-sdk/sdk/native/jni/abi-arm64-v8a/OpenCVModules-release.cmake"]},{"isCMake":false,"isTemporary":true,"sources":[".cxx/cmake/debug/arm64-v8a/CMakeFiles/3.10.2/CMakeSystem.cmake",".cxx/cmake/debug/arm64-v8a/CMakeFiles/3.10.2/CMakeCCompiler.cmake",".cxx/cmake/debug/arm64-v8a/CMakeFiles/3.10.2/CMakeCXXCompiler.cmake",".cxx/cmake/debug/arm64-v8a/CMakeFiles/feature_tests.c",".cxx/cmake/debug/arm64-v8a/CMakeFiles/feature_tests.c",".cxx/cmake/debug/arm64-v8a/CMakeFiles/feature_tests.c",".cxx/cmake/debug/arm64-v8a/CMakeFiles/3.10.2/CMakeCCompiler.cmake",".cxx/cmake/debug/arm64-v8a/CMakeFiles/feature_tests.cxx",".cxx/cmake/debug/arm64-v8a/CMakeFiles/feature_tests.cxx",".cxx/cmake/debug/arm64-v8a/CMakeFiles/feature_tests.cxx",".cxx/cmake/debug/arm64-v8a/CMakeFiles/feature_tests.cxx",".cxx/cmake/debug/arm64-v8a/CMakeFiles/3.10.2/CMakeCXXCompiler.cmake"]}],"cmakeRootDirectory":"/home/leador/Android/Sdk/cmake/3.10.2.4988404/share/cmake-3.10","cookie":"","inReplyTo":"cmakeInputs","sourceDirectory":"/home/leador/androidSLAMProjectExample/ORB-SLAM2-based-AR-on-Android-master/app","type":"reply"}
+
+CMAKE SERVER: ]== "CMake Server" ==]
+
+CMAKE SERVER: [== "CMake Server" ==[
+
+CMAKE SERVER: {"type":"codemodel"}
+
+CMAKE SERVER: ]== "CMake Server" ==]
+
+CMAKE SERVER: 
+
+CMAKE SERVER: [== "CMake Server" ==[
+
+CMAKE SERVER: {"configurations":[{"name":"Release","projects":[{"buildDirectory":"/home/leador/androidSLAMProjectExample/ORB-SLAM2-based-AR-on-Android-master/app/.cxx/cmake/debug/arm64-v8a","name":"Project","sourceDirectory":"/home/leador/androidSLAMProjectExample/ORB-SLAM2-based-AR-on-Android-master/app","targets":[{"artifacts":["/home/leador/androidSLAMProjectExample/ORB-SLAM2-based-AR-on-Android-master/app/.cxx/cmake/debug/arm64-v8a/libORBSLAM2.a"],"buildDirectory":"/home/leador/androidSLAMProjectExample/ORB-SLAM2-based-AR-on-Android-master/app/.cxx/cmake/debug/arm64-v8a","fileGroups":[{"compileFlags":"-g -DANDROID -fdata-sections -ffunction-sections -funwind-tables -fstack-protector-strong -no-canonical-prefixes -D_FORTIFY_SOURCE=2 -Wformat -Werror=format-security  -std=c++11 -frtti -fexceptions -fopenmp -std=c++11 -fopenmp -O2 -DNDEBUG  -fPIC  ","includePath":[{"path":"/home/leador/androidSLAMProjectExample/ORB-SLAM2-based-AR-on-Android-master/app/src/main/cpp"},{"path":"/home/leador/androidSLAMProjectExample/ORB-SLAM2-based-AR-on-Android-master/app/src/main/cpp/ORB/include"},{"path":"/home/leador/androidSLAMProjectExample/ORB-SLAM2-based-AR-on-Android-master/app/src/main/cpp/ORB"},{"path":"/home/leador/androidSLAMProjectExample/ORB-SLAM2-based-AR-on-Android-master/app/src/main/cpp/Eigen"},{"path":"/home/leador/androidSLAMProjectExample/ORB-SLAM2-based-AR-on-Android-master/app/src/main/cpp/Eigen/src"},{"path":"/home/leador/opencv-4.5.3/OpenCV-android-sdk/sdk/native/jni/include"}],"isGenerated":false,"language":"CXX","sources":["src/main/cpp/ORB/src/System.cc","src/main/cpp/ORB/src/Tracking.cc","src/main/cpp/ORB/src/LocalMapping.cc","src/main/cpp/ORB/src/LoopClosing.cc","src/main/cpp/ORB/src/ORBextractor.cc","src/main/cpp/ORB/src/ORBmatcher.cc","src/main/cpp/ORB/src/FrameDrawer.cc","src/main/cpp/ORB/src/Converter.cc","src/main/cpp/ORB/src/MapPoint.cc","src/main/cpp/ORB/src/KeyFrame.cc","src/main/cpp/ORB/src/Map.cc","src/main/cpp/ORB/src/Optimizer.cc","src/main/cpp/ORB/src/PnPsolver.cc","src/main/cpp/ORB/src/Frame.cc","src/main/cpp/ORB/src/KeyFrameDatabase.cc","src/main/cpp/ORB/src/Sim3Solver.cc","src/main/cpp/ORB/src/Initializer.cc"]}],"fullName":"libORBSLAM2.a","linkerLanguage":"CXX","name":"ORBSLAM2","sourceDirectory":"/home/leador/androidSLAMProjectExample/ORB-SLAM2-based-AR-on-Android-master/app","sysroot":"/home/leador/Android/Sdk/ndk/21.1.6352462/toolchains/llvm/prebuilt/linux-x86_64/sysroot","type":"STATIC_LIBRARY"},{"artifacts":["/home/leador/androidSLAMProjectExample/ORB-SLAM2-based-AR-on-Android-master/app/.cxx/cmake/debug/arm64-v8a/libDBoW2.a"],"buildDirectory":"/home/leador/androidSLAMProjectExample/ORB-SLAM2-based-AR-on-Android-master/app/.cxx/cmake/debug/arm64-v8a","fileGroups":[{"compileFlags":"-g -DANDROID -fdata-sections -ffunction-sections -funwind-tables -fstack-protector-strong -no-canonical-prefixes -D_FORTIFY_SOURCE=2 -Wformat -Werror=format-security  -std=c++11 -frtti -fexceptions -fopenmp -std=c++11 -fopenmp -O2 -DNDEBUG  -fPIC  ","includePath":[{"path":"/home/leador/androidSLAMProjectExample/ORB-SLAM2-based-AR-on-Android-master/app/src/main/cpp"},{"path":"/home/leador/androidSLAMProjectExample/ORB-SLAM2-based-AR-on-Android-master/app/src/main/cpp/ORB/include"},{"path":"/home/leador/androidSLAMProjectExample/ORB-SLAM2-based-AR-on-Android-master/app/src/main/cpp/ORB"},{"path":"/home/leador/androidSLAMProjectExample/ORB-SLAM2-based-AR-on-Android-master/app/src/main/cpp/Eigen"},{"path":"/home/leador/androidSLAMProjectExample/ORB-SLAM2-based-AR-on-Android-master/app/src/main/cpp/Eigen/src"},{"path":"/home/leador/opencv-4.5.3/OpenCV-android-sdk/sdk/native/jni/include"}],"isGenerated":false,"language":"CXX","sources":["src/main/cpp/ORB/Thirdparty/DBoW2/DBoW2/BowVector.cpp","src/main/cpp/ORB/Thirdparty/DBoW2/DBoW2/FORB.cpp","src/main/cpp/ORB/Thirdparty/DBoW2/DBoW2/FeatureVector.cpp","src/main/cpp/ORB/Thirdparty/DBoW2/DBoW2/ScoringObject.cpp","src/main/cpp/ORB/Thirdparty/DBoW2/DUtils/Random.cpp","src/main/cpp/ORB/Thirdparty/DBoW2/DUtils/Timestamp.cpp"]},{"isGenerated":false,"sources":["src/main/cpp/ORB/Thirdparty/DBoW2/DBoW2/BowVector.h","src/main/cpp/ORB/Thirdparty/DBoW2/DBoW2/FORB.h","src/main/cpp/ORB/Thirdparty/DBoW2/DBoW2/FClass.h","src/main/cpp/ORB/Thirdparty/DBoW2/DBoW2/FeatureVector.h","src/main/cpp/ORB/Thirdparty/DBoW2/DBoW2/ScoringObject.h","src/main/cpp/ORB/Thirdparty/DBoW2/DBoW2/TemplatedVocabulary.h","src/main/cpp/ORB/Thirdparty/DBoW2/DUtils/Random.h","src/main/cpp/ORB/Thirdparty/DBoW2/DUtils/Timestamp.h"]}],"fullName":"libDBoW2.a","linkerLanguage":"CXX","name":"DBoW2","sourceDirectory":"/home/leador/androidSLAMProjectExample/ORB-SLAM2-based-AR-on-Android-master/app","sysroot":"/home/leador/Android/Sdk/ndk/21.1.6352462/toolchains/llvm/prebuilt/linux-x86_64/sysroot","type":"STATIC_LIBRARY"},{"artifacts":["/home/leador/androidSLAMProjectExample/ORB-SLAM2-based-AR-on-Android-master/app/.cxx/cmake/debug/arm64-v8a/libg2o.a"],"buildDirectory":"/home/leador/androidSLAMProjectExample/ORB-SLAM2-based-AR-on-Android-master/app/.cxx/cmake/debug/arm64-v8a","fileGroups":[{"compileFlags":"-g -DANDROID -fdata-sections -ffunction-sections -funwind-tables -fstack-protector-strong -no-canonical-prefixes -D_FORTIFY_SOURCE=2 -Wformat -Werror=format-security  -O2 -DNDEBUG  -fPIC  ","includePath":[{"path":"/home/leador/androidSLAMProjectExample/ORB-SLAM2-based-AR-on-Android-master/app/src/main/cpp"},{"path":"/home/leador/androidSLAMProjectExample/ORB-SLAM2-based-AR-on-Android-master/app/src/main/cpp/ORB/include"},{"path":"/home/leador/androidSLAMProjectExample/ORB-SLAM2-based-AR-on-Android-master/app/src/main/cpp/ORB"},{"path":"/home/leador/androidSLAMProjectExample/ORB-SLAM2-based-AR-on-Android-master/app/src/main/cpp/Eigen"},{"path":"/home/leador/androidSLAMProjectExample/ORB-SLAM2-based-AR-on-Android-master/app/src/main/cpp/Eigen/src"},{"path":"/home/leador/opencv-4.5.3/OpenCV-android-sdk/sdk/native/jni/include"}],"isGenerated":false,"language":"C","sources":["src/main/cpp/ORB/Thirdparty/g2o/g2o/stuff/os_specific.c"]},{"compileFlags":"-g -DANDROID -fdata-sections -ffunction-sections -funwind-tables -fstack-protector-strong -no-canonical-prefixes -D_FORTIFY_SOURCE=2 -Wformat -Werror=format-security  -std=c++11 -frtti -fexceptions -fopenmp -std=c++11 -fopenmp -O2 -DNDEBUG  -fPIC  ","includePath":[{"path":"/home/leador/androidSLAMProjectExample/ORB-SLAM2-based-AR-on-Android-master/app/src/main/cpp"},{"path":"/home/leador/androidSLAMProjectExample/ORB-SLAM2-based-AR-on-Android-master/app/src/main/cpp/ORB/include"},{"path":"/home/leador/androidSLAMProjectExample/ORB-SLAM2-based-AR-on-Android-master/app/src/main/cpp/ORB"},{"path":"/home/leador/androidSLAMProjectExample/ORB-SLAM2-based-AR-on-Android-master/app/src/main/cpp/Eigen"},{"path":"/home/leador/androidSLAMProjectExample/ORB-SLAM2-based-AR-on-Android-master/app/src/main/cpp/Eigen/src"},{"path":"/home/leador/opencv-4.5.3/OpenCV-android-sdk/sdk/native/jni/include"}],"isGenerated":false,"language":"CXX","sources":["src/main/cpp/ORB/Thirdparty/g2o/g2o/types/types_sba.cpp","src/main/cpp/ORB/Thirdparty/g2o/g2o/types/types_six_dof_expmap.cpp","src/main/cpp/ORB/Thirdparty/g2o/g2o/types/types_seven_dof_expmap.cpp","src/main/cpp/ORB/Thirdparty/g2o/g2o/core/hyper_graph_action.cpp","src/main/cpp/ORB/Thirdparty/g2o/g2o/core/hyper_graph.cpp","src/main/cpp/ORB/Thirdparty/g2o/g2o/core/marginal_covariance_cholesky.cpp","src/main/cpp/ORB/Thirdparty/g2o/g2o/core/matrix_structure.cpp","src/main/cpp/ORB/Thirdparty/g2o/g2o/core/batch_stats.cpp","src/main/cpp/ORB/Thirdparty/g2o/g2o/core/parameter.cpp","src/main/cpp/ORB/Thirdparty/g2o/g2o/core/cache.cpp","src/main/cpp/ORB/Thirdparty/g2o/g2o/core/optimizable_graph.cpp","src/main/cpp/ORB/Thirdparty/g2o/g2o/core/solver.cpp","src/main/cpp/ORB/Thirdparty/g2o/g2o/core/optimization_algorithm_factory.cpp","src/main/cpp/ORB/Thirdparty/g2o/g2o/core/estimate_propagator.cpp","src/main/cpp/ORB/Thirdparty/g2o/g2o/core/factory.cpp","src/main/cpp/ORB/Thirdparty/g2o/g2o/core/sparse_optimizer.cpp","src/main/cpp/ORB/Thirdparty/g2o/g2o/core/hyper_dijkstra.cpp","src/main/cpp/ORB/Thirdparty/g2o/g2o/core/parameter_container.cpp","src/main/cpp/ORB/Thirdparty/g2o/g2o/core/optimization_algorithm.cpp","src/main/cpp/ORB/Thirdparty/g2o/g2o/core/optimization_algorithm_with_hessian.cpp","src/main/cpp/ORB/Thirdparty/g2o/g2o/core/optimization_algorithm_levenberg.cpp","src/main/cpp/ORB/Thirdparty/g2o/g2o/core/jacobian_workspace.cpp","src/main/cpp/ORB/Thirdparty/g2o/g2o/core/robust_kernel.cpp","src/main/cpp/ORB/Thirdparty/g2o/g2o/core/robust_kernel_factory.cpp","src/main/cpp/ORB/Thirdparty/g2o/g2o/core/robust_kernel_impl.cpp","src/main/cpp/ORB/Thirdparty/g2o/g2o/stuff/timeutil.cpp","src/main/cpp/ORB/Thirdparty/g2o/g2o/stuff/string_tools.cpp","src/main/cpp/ORB/Thirdparty/g2o/g2o/stuff/property.cpp"]},{"isGenerated":false,"sources":["src/main/cpp/ORB/Thirdparty/g2o/g2o/types/types_sba.h","src/main/cpp/ORB/Thirdparty/g2o/g2o/types/types_six_dof_expmap.h","src/main/cpp/ORB/Thirdparty/g2o/g2o/types/types_seven_dof_expmap.h","src/main/cpp/ORB/Thirdparty/g2o/g2o/types/se3quat.h","src/main/cpp/ORB/Thirdparty/g2o/g2o/types/se3_ops.h","src/main/cpp/ORB/Thirdparty/g2o/g2o/types/se3_ops.hpp","src/main/cpp/ORB/Thirdparty/g2o/g2o/core/base_edge.h","src/main/cpp/ORB/Thirdparty/g2o/g2o/core/base_binary_edge.h","src/main/cpp/ORB/Thirdparty/g2o/g2o/core/base_binary_edge.hpp","src/main/cpp/ORB/Thirdparty/g2o/g2o/core/hyper_graph_action.h","src/main/cpp/ORB/Thirdparty/g2o/g2o/core/base_multi_edge.h","src/main/cpp/ORB/Thirdparty/g2o/g2o/core/base_multi_edge.hpp","src/main/cpp/ORB/Thirdparty/g2o/g2o/core/hyper_graph.h","src/main/cpp/ORB/Thirdparty/g2o/g2o/core/base_unary_edge.h","src/main/cpp/ORB/Thirdparty/g2o/g2o/core/linear_solver.h","src/main/cpp/ORB/Thirdparty/g2o/g2o/core/base_unary_edge.hpp","src/main/cpp/ORB/Thirdparty/g2o/g2o/core/base_vertex.h","src/main/cpp/ORB/Thirdparty/g2o/g2o/core/marginal_covariance_cholesky.h","src/main/cpp/ORB/Thirdparty/g2o/g2o/core/base_vertex.hpp","src/main/cpp/ORB/Thirdparty/g2o/g2o/core/matrix_structure.h","src/main/cpp/ORB/Thirdparty/g2o/g2o/core/batch_stats.h","src/main/cpp/ORB/Thirdparty/g2o/g2o/core/openmp_mutex.h","src/main/cpp/ORB/Thirdparty/g2o/g2o/core/block_solver.h","src/main/cpp/ORB/Thirdparty/g2o/g2o/core/block_solver.hpp","src/main/cpp/ORB/Thirdparty/g2o/g2o/core/parameter.h","src/main/cpp/ORB/Thirdparty/g2o/g2o/core/cache.h","src/main/cpp/ORB/Thirdparty/g2o/g2o/core/optimizable_graph.h","src/main/cpp/ORB/Thirdparty/g2o/g2o/core/solver.h","src/main/cpp/ORB/Thirdparty/g2o/g2o/core/creators.h","src/main/cpp/ORB/Thirdparty/g2o/g2o/core/optimization_algorithm_factory.h","src/main/cpp/ORB/Thirdparty/g2o/g2o/core/estimate_propagator.h","src/main/cpp/ORB/Thirdparty/g2o/g2o/core/optimization_algorithm_property.h","src/main/cpp/ORB/Thirdparty/g2o/g2o/core/factory.h","src/main/cpp/ORB/Thirdparty/g2o/g2o/core/sparse_block_matrix.h","src/main/cpp/ORB/Thirdparty/g2o/g2o/core/sparse_block_matrix.hpp","src/main/cpp/ORB/Thirdparty/g2o/g2o/core/sparse_optimizer.h","src/main/cpp/ORB/Thirdparty/g2o/g2o/core/hyper_dijkstra.h","src/main/cpp/ORB/Thirdparty/g2o/g2o/core/parameter_container.h","src/main/cpp/ORB/Thirdparty/g2o/g2o/core/optimization_algorithm.h","src/main/cpp/ORB/Thirdparty/g2o/g2o/core/optimization_algorithm_with_hessian.h","src/main/cpp/ORB/Thirdparty/g2o/g2o/core/optimization_algorithm_levenberg.h","src/main/cpp/ORB/Thirdparty/g2o/g2o/core/jacobian_workspace.h","src/main/cpp/ORB/Thirdparty/g2o/g2o/core/robust_kernel.h","src/main/cpp/ORB/Thirdparty/g2o/g2o/core/robust_kernel_factory.h","src/main/cpp/ORB/Thirdparty/g2o/g2o/core/robust_kernel_impl.h","src/main/cpp/ORB/Thirdparty/g2o/g2o/stuff/string_tools.h","src/main/cpp/ORB/Thirdparty/g2o/g2o/stuff/color_macros.h","src/main/cpp/ORB/Thirdparty/g2o/g2o/stuff/macros.h","src/main/cpp/ORB/Thirdparty/g2o/g2o/stuff/misc.h","src/main/cpp/ORB/Thirdparty/g2o/g2o/stuff/timeutil.h","src/main/cpp/ORB/Thirdparty/g2o/g2o/stuff/os_specific.h","src/main/cpp/ORB/Thirdparty/g2o/g2o/stuff/property.h"]}],"fullName":"libg2o.a","linkerLanguage":"CXX","name":"g2o","sourceDirectory":"/home/leador/androidSLAMProjectExample/ORB-SLAM2-based-AR-on-Android-master/app","sysroot":"/home/leador/Android/Sdk/ndk/21.1.6352462/toolchains/llvm/prebuilt/linux-x86_64/sysroot","type":"STATIC_LIBRARY"},{"artifacts":["/home/leador/androidSLAMProjectExample/ORB-SLAM2-based-AR-on-Android-master/app/build/intermediates/cmake/debug/obj/arm64-v8a/libnative-lib.so"],"buildDirectory":"/home/leador/androidSLAMProjectExample/ORB-SLAM2-based-AR-on-Android-master/app/.cxx/cmake/debug/arm64-v8a","fileGroups":[{"compileFlags":"-g -DANDROID -fdata-sections -ffunction-sections -funwind-tables -fstack-protector-strong -no-canonical-prefixes -D_FORTIFY_SOURCE=2 -Wformat -Werror=format-security  -std=c++11 -frtti -fexceptions -fopenmp -std=c++11 -fopenmp -O2 -DNDEBUG  -fPIC   -std=gnu++11","defines":["native_lib_EXPORTS"],"includePath":[{"path":"/home/leador/androidSLAMProjectExample/ORB-SLAM2-based-AR-on-Android-master/app/src/main/cpp"},{"path":"/home/leador/androidSLAMProjectExample/ORB-SLAM2-based-AR-on-Android-master/app/src/main/cpp/ORB/include"},{"path":"/home/leador/androidSLAMProjectExample/ORB-SLAM2-based-AR-on-Android-master/app/src/main/cpp/ORB"},{"path":"/home/leador/androidSLAMProjectExample/ORB-SLAM2-based-AR-on-Android-master/app/src/main/cpp/Eigen"},{"path":"/home/leador/androidSLAMProjectExample/ORB-SLAM2-based-AR-on-Android-master/app/src/main/cpp/Eigen/src"},{"isSystem":true,"path":"/home/leador/opencv-4.5.3/OpenCV-android-sdk/sdk/native/jni/include"}],"isGenerated":false,"language":"CXX","sources":["src/main/cpp/native-lib.cpp","src/main/cpp/Plane.cpp","src/main/cpp/Frame.cpp","src/main/cpp/Marker.cpp","src/main/cpp/Process.cpp","src/main/cpp/Camera.cpp"]}],"fullName":"libnative-lib.so","linkFlags":"-Wl,--exclude-libs,libgcc.a -Wl,--exclude-libs,libgcc_real.a -Wl,--exclude-libs,libatomic.a -static-libstdc++ -Wl,--build-id -Wl,--fatal-warnings -Wl,--no-undefined -Qunused-arguments","linkLibraries":"/home/leador/Android/Sdk/ndk/21.1.6352462/toolchains/llvm/prebuilt/linux-x86_64/sysroot/usr/lib/aarch64-linux-android/29/liblog.so libORBSLAM2.a /home/leador/opencv-4.5.3/OpenCV-android-sdk/sdk/native/staticlibs/arm64-v8a/libopencv_calib3d.a /home/leador/opencv-4.5.3/OpenCV-android-sdk/sdk/native/staticlibs/arm64-v8a/libopencv_core.a /home/leador/opencv-4.5.3/OpenCV-android-sdk/sdk/native/staticlibs/arm64-v8a/libopencv_dnn.a /home/leador/opencv-4.5.3/OpenCV-android-sdk/sdk/native/staticlibs/arm64-v8a/libopencv_features2d.a /home/leador/opencv-4.5.3/OpenCV-android-sdk/sdk/native/staticlibs/arm64-v8a/libopencv_flann.a /home/leador/opencv-4.5.3/OpenCV-android-sdk/sdk/native/staticlibs/arm64-v8a/libopencv_gapi.a /home/leador/opencv-4.5.3/OpenCV-android-sdk/sdk/native/staticlibs/arm64-v8a/libopencv_highgui.a /home/leador/opencv-4.5.3/OpenCV-android-sdk/sdk/native/staticlibs/arm64-v8a/libopencv_imgcodecs.a /home/leador/opencv-4.5.3/OpenCV-android-sdk/sdk/native/staticlibs/arm64-v8a/libopencv_imgproc.a /home/leador/opencv-4.5.3/OpenCV-android-sdk/sdk/native/staticlibs/arm64-v8a/libopencv_ml.a /home/leador/opencv-4.5.3/OpenCV-android-sdk/sdk/native/staticlibs/arm64-v8a/libopencv_objdetect.a /home/leador/opencv-4.5.3/OpenCV-android-sdk/sdk/native/staticlibs/arm64-v8a/libopencv_photo.a /home/leador/opencv-4.5.3/OpenCV-android-sdk/sdk/native/staticlibs/arm64-v8a/libopencv_stitching.a /home/leador/opencv-4.5.3/OpenCV-android-sdk/sdk/native/staticlibs/arm64-v8a/libopencv_video.a /home/leador/opencv-4.5.3/OpenCV-android-sdk/sdk/native/staticlibs/arm64-v8a/libopencv_videoio.a libDBoW2.a libg2o.a /home/leador/opencv-4.5.3/OpenCV-android-sdk/sdk/native/staticlibs/arm64-v8a/libopencv_dnn.a /home/leador/opencv-4.5.3/OpenCV-android-sdk/sdk/native/3rdparty/libs/arm64-v8a/liblibprotobuf.a -landroid -llog /home/leador/opencv-4.5.3/OpenCV-android-sdk/sdk/native/3rdparty/libs/arm64-v8a/libade.a /home/leador/opencv-4.5.3/OpenCV-android-sdk/sdk/native/staticlibs/arm64-v8a/libopencv_imgcodecs.a /home/leador/opencv-4.5.3/OpenCV-android-sdk/sdk/native/3rdparty/libs/arm64-v8a/liblibjpeg-turbo.a /home/leador/opencv-4.5.3/OpenCV-android-sdk/sdk/native/3rdparty/libs/arm64-v8a/liblibwebp.a /home/leador/opencv-4.5.3/OpenCV-android-sdk/sdk/native/3rdparty/libs/arm64-v8a/liblibpng.a /home/leador/opencv-4.5.3/OpenCV-android-sdk/sdk/native/3rdparty/libs/arm64-v8a/liblibtiff.a /home/leador/opencv-4.5.3/OpenCV-android-sdk/sdk/native/3rdparty/libs/arm64-v8a/liblibopenjp2.a /home/leador/opencv-4.5.3/OpenCV-android-sdk/sdk/native/3rdparty/libs/arm64-v8a/libIlmImf.a -landroid -llog -lmediandk /home/leador/opencv-4.5.3/OpenCV-android-sdk/sdk/native/3rdparty/libs/arm64-v8a/libquirc.a /home/leador/opencv-4.5.3/OpenCV-android-sdk/sdk/native/staticlibs/arm64-v8a/libopencv_calib3d.a /home/leador/opencv-4.5.3/OpenCV-android-sdk/sdk/native/staticlibs/arm64-v8a/libopencv_features2d.a /home/leador/opencv-4.5.3/OpenCV-android-sdk/sdk/native/staticlibs/arm64-v8a/libopencv_flann.a /home/leador/opencv-4.5.3/OpenCV-android-sdk/sdk/native/staticlibs/arm64-v8a/libopencv_imgproc.a /home/leador/opencv-4.5.3/OpenCV-android-sdk/sdk/native/staticlibs/arm64-v8a/libopencv_core.a /home/leador/opencv-4.5.3/OpenCV-android-sdk/sdk/native/3rdparty/libs/arm64-v8a/libtbb.a -lc -lz /home/leador/opencv-4.5.3/OpenCV-android-sdk/sdk/native/3rdparty/libs/arm64-v8a/libcpufeatures.a /home/leador/opencv-4.5.3/OpenCV-android-sdk/sdk/native/3rdparty/libs/arm64-v8a/libittnotify.a -ldl -lm -llog /home/leador/opencv-4.5.3/OpenCV-android-sdk/sdk/native/3rdparty/libs/arm64-v8a/libtegra_hal.a -latomic -lm","linkerLanguage":"CXX","name":"native-lib","sourceDirectory":"/home/leador/androidSLAMProjectExample/ORB-SLAM2-based-AR-on-Android-master/app","sysroot":"/home/leador/Android/Sdk/ndk/21.1.6352462/toolchains/llvm/prebuilt/linux-x86_64/sysroot","type":"SHARED_LIBRARY"}]}]}],"cookie":"","inReplyTo":"codemodel","type":"reply"}
+
+CMAKE SERVER: ]== "CMake Server" ==]
+

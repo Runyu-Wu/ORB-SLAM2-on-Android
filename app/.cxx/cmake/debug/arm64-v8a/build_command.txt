@@ -1,0 +1,22 @@
+                Executable : /home/leador/Android/Sdk/cmake/3.10.2.4988404/bin/cmake
+arguments : 
+-H/home/leador/androidSLAMProjectExample/ORB-SLAM2-based-AR-on-Android-master/app
+-DCMAKE_CXX_FLAGS=-std=c++11 -frtti -fexceptions -fopenmp
+-DCMAKE_FIND_ROOT_PATH=/home/leador/androidSLAMProjectExample/ORB-SLAM2-based-AR-on-Android-master/app/.cxx/cmake/debug/prefab/arm64-v8a/prefab
+-DCMAKE_BUILD_TYPE=Debug
+-DCMAKE_TOOLCHAIN_FILE=/home/leador/Android/Sdk/ndk/21.1.6352462/build/cmake/android.toolchain.cmake
+-DANDROID_ABI=arm64-v8a
+-DANDROID_NDK=/home/leador/Android/Sdk/ndk/21.1.6352462
+-DANDROID_PLATFORM=android-29
+-DCMAKE_ANDROID_ARCH_ABI=arm64-v8a
+-DCMAKE_ANDROID_NDK=/home/leador/Android/Sdk/ndk/21.1.6352462
+-DCMAKE_EXPORT_COMPILE_COMMANDS=ON
+-DCMAKE_LIBRARY_OUTPUT_DIRECTORY=/home/leador/androidSLAMProjectExample/ORB-SLAM2-based-AR-on-Android-master/app/build/intermediates/cmake/debug/obj/arm64-v8a
+-DCMAKE_MAKE_PROGRAM=/home/leador/Android/Sdk/cmake/3.10.2.4988404/bin/ninja
+-DCMAKE_SYSTEM_NAME=Android
+-DCMAKE_SYSTEM_VERSION=29
+-B/home/leador/androidSLAMProjectExample/ORB-SLAM2-based-AR-on-Android-master/app/.cxx/cmake/debug/arm64-v8a
+-GNinja
+jvmArgs : 
+
+Build command args:
