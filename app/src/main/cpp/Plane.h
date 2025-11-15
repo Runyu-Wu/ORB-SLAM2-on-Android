@@ -1,8 +1,13 @@
+/*
+ * 版权所有 (C) 2025 吴润裕、邢家伟
+ * 杭州电子科技大学
+ * 本软件为原创作品，未经授权不得转载或用于商业用途
+ */
 //
-// Created by ys on 2017/7/25.
+// Created by ys on 2017/6/20.
 //
 
-#ifndef ORBTEST_PLANE_H
+#ifndef ORB_SLAM2_ANDROID_PLANE_H
 #define ORBTEST_PLANE_H
 #include "System.h"
 

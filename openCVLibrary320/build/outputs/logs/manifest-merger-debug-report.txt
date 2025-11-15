@@ -1,37 +1,29 @@
 -- Merging decision tree log ---
 manifest
-ADDED from /home/leador/androidSLAMProjectExample/ORB-SLAM2-based-AR-on-Android-master/openCVLibrary320/src/main/AndroidManifest.xml:2:1-6:12
-INJECTED from /home/leador/androidSLAMProjectExample/ORB-SLAM2-based-AR-on-Android-master/openCVLibrary320/src/main/AndroidManifest.xml:2:1-6:12
-INJECTED from /home/leador/androidSLAMProjectExample/ORB-SLAM2-based-AR-on-Android-master/openCVLibrary320/src/main/AndroidManifest.xml:2:1-6:12
-INJECTED from /home/leador/androidSLAMProjectExample/ORB-SLAM2-based-AR-on-Android-master/openCVLibrary320/src/main/AndroidManifest.xml:2:1-6:12
-INJECTED from /home/leador/androidSLAMProjectExample/ORB-SLAM2-based-AR-on-Android-master/openCVLibrary320/src/main/AndroidManifest.xml:2:1-6:12
-INJECTED from /home/leador/androidSLAMProjectExample/ORB-SLAM2-based-AR-on-Android-master/openCVLibrary320/src/main/AndroidManifest.xml:2:1-6:12
-INJECTED from /home/leador/androidSLAMProjectExample/ORB-SLAM2-based-AR-on-Android-master/openCVLibrary320/src/main/AndroidManifest.xml:2:1-6:12
+ADDED from F:\ORB-SLAM2-based-AR-on-Android-master\openCVLibrary320\src\main\AndroidManifest.xml:2:1-6:12
+INJECTED from F:\ORB-SLAM2-based-AR-on-Android-master\openCVLibrary320\src\main\AndroidManifest.xml:2:1-6:12
+INJECTED from F:\ORB-SLAM2-based-AR-on-Android-master\openCVLibrary320\src\main\AndroidManifest.xml:2:1-6:12
 	package
-		ADDED from /home/leador/androidSLAMProjectExample/ORB-SLAM2-based-AR-on-Android-master/openCVLibrary320/src/main/AndroidManifest.xml:3:7-27
-		INJECTED from /home/leador/androidSLAMProjectExample/ORB-SLAM2-based-AR-on-Android-master/openCVLibrary320/src/main/AndroidManifest.xml
-		INJECTED from /home/leador/androidSLAMProjectExample/ORB-SLAM2-based-AR-on-Android-master/openCVLibrary320/src/main/AndroidManifest.xml
+		ADDED from F:\ORB-SLAM2-based-AR-on-Android-master\openCVLibrary320\src\main\AndroidManifest.xml:3:7-27
+		INJECTED from F:\ORB-SLAM2-based-AR-on-Android-master\openCVLibrary320\src\main\AndroidManifest.xml
+		INJECTED from F:\ORB-SLAM2-based-AR-on-Android-master\openCVLibrary320\src\main\AndroidManifest.xml
 	android:versionName
-		ADDED from /home/leador/androidSLAMProjectExample/ORB-SLAM2-based-AR-on-Android-master/openCVLibrary320/src/main/AndroidManifest.xml:5:7-34
-		INJECTED from /home/leador/androidSLAMProjectExample/ORB-SLAM2-based-AR-on-Android-master/openCVLibrary320/src/main/AndroidManifest.xml
-		INJECTED from /home/leador/androidSLAMProjectExample/ORB-SLAM2-based-AR-on-Android-master/openCVLibrary320/src/main/AndroidManifest.xml
+		ADDED from F:\ORB-SLAM2-based-AR-on-Android-master\openCVLibrary320\src\main\AndroidManifest.xml:5:7-34
 	xmlns:android
-		ADDED from /home/leador/androidSLAMProjectExample/ORB-SLAM2-based-AR-on-Android-master/openCVLibrary320/src/main/AndroidManifest.xml:2:11-69
+		ADDED from F:\ORB-SLAM2-based-AR-on-Android-master\openCVLibrary320\src\main\AndroidManifest.xml:2:11-69
 	android:versionCode
-		ADDED from /home/leador/androidSLAMProjectExample/ORB-SLAM2-based-AR-on-Android-master/openCVLibrary320/src/main/AndroidManifest.xml:4:7-33
-		INJECTED from /home/leador/androidSLAMProjectExample/ORB-SLAM2-based-AR-on-Android-master/openCVLibrary320/src/main/AndroidManifest.xml
-		INJECTED from /home/leador/androidSLAMProjectExample/ORB-SLAM2-based-AR-on-Android-master/openCVLibrary320/src/main/AndroidManifest.xml
+		ADDED from F:\ORB-SLAM2-based-AR-on-Android-master\openCVLibrary320\src\main\AndroidManifest.xml:4:7-33
 uses-sdk
-INJECTED from /home/leador/androidSLAMProjectExample/ORB-SLAM2-based-AR-on-Android-master/openCVLibrary320/src/main/AndroidManifest.xml reason: use-sdk injection requested
-INJECTED from /home/leador/androidSLAMProjectExample/ORB-SLAM2-based-AR-on-Android-master/openCVLibrary320/src/main/AndroidManifest.xml
-INJECTED from /home/leador/androidSLAMProjectExample/ORB-SLAM2-based-AR-on-Android-master/openCVLibrary320/src/main/AndroidManifest.xml
-INJECTED from /home/leador/androidSLAMProjectExample/ORB-SLAM2-based-AR-on-Android-master/openCVLibrary320/src/main/AndroidManifest.xml
-INJECTED from /home/leador/androidSLAMProjectExample/ORB-SLAM2-based-AR-on-Android-master/openCVLibrary320/src/main/AndroidManifest.xml
+INJECTED from F:\ORB-SLAM2-based-AR-on-Android-master\openCVLibrary320\src\main\AndroidManifest.xml reason: use-sdk injection requested
+INJECTED from F:\ORB-SLAM2-based-AR-on-Android-master\openCVLibrary320\src\main\AndroidManifest.xml
+INJECTED from F:\ORB-SLAM2-based-AR-on-Android-master\openCVLibrary320\src\main\AndroidManifest.xml
+INJECTED from F:\ORB-SLAM2-based-AR-on-Android-master\openCVLibrary320\src\main\AndroidManifest.xml
+INJECTED from F:\ORB-SLAM2-based-AR-on-Android-master\openCVLibrary320\src\main\AndroidManifest.xml
 	android:targetSdkVersion
-		INJECTED from /home/leador/androidSLAMProjectExample/ORB-SLAM2-based-AR-on-Android-master/openCVLibrary320/src/main/AndroidManifest.xml
-		ADDED from /home/leador/androidSLAMProjectExample/ORB-SLAM2-based-AR-on-Android-master/openCVLibrary320/src/main/AndroidManifest.xml
-		INJECTED from /home/leador/androidSLAMProjectExample/ORB-SLAM2-based-AR-on-Android-master/openCVLibrary320/src/main/AndroidManifest.xml
+		INJECTED from F:\ORB-SLAM2-based-AR-on-Android-master\openCVLibrary320\src\main\AndroidManifest.xml
+		ADDED from F:\ORB-SLAM2-based-AR-on-Android-master\openCVLibrary320\src\main\AndroidManifest.xml
+		INJECTED from F:\ORB-SLAM2-based-AR-on-Android-master\openCVLibrary320\src\main\AndroidManifest.xml
 	android:minSdkVersion
-		INJECTED from /home/leador/androidSLAMProjectExample/ORB-SLAM2-based-AR-on-Android-master/openCVLibrary320/src/main/AndroidManifest.xml
-		ADDED from /home/leador/androidSLAMProjectExample/ORB-SLAM2-based-AR-on-Android-master/openCVLibrary320/src/main/AndroidManifest.xml
-		INJECTED from /home/leador/androidSLAMProjectExample/ORB-SLAM2-based-AR-on-Android-master/openCVLibrary320/src/main/AndroidManifest.xml
+		INJECTED from F:\ORB-SLAM2-based-AR-on-Android-master\openCVLibrary320\src\main\AndroidManifest.xml
+		ADDED from F:\ORB-SLAM2-based-AR-on-Android-master\openCVLibrary320\src\main\AndroidManifest.xml
+		INJECTED from F:\ORB-SLAM2-based-AR-on-Android-master\openCVLibrary320\src\main\AndroidManifest.xml

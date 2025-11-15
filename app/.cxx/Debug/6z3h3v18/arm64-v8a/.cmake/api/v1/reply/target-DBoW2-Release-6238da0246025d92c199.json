@@ -1,0 +1,219 @@
+{
+	"archive" : {},
+	"artifacts" : 
+	[
+		{
+			"path" : "libDBoW2.a"
+		}
+	],
+	"backtrace" : 1,
+	"backtraceGraph" : 
+	{
+		"commands" : 
+		[
+			"ADD_LIBRARY",
+			"include_directories"
+		],
+		"files" : 
+		[
+			"CMakeLists.txt"
+		],
+		"nodes" : 
+		[
+			{
+				"file" : 0
+			},
+			{
+				"command" : 0,
+				"file" : 0,
+				"line" : 125,
+				"parent" : 0
+			},
+			{
+				"command" : 1,
+				"file" : 0,
+				"line" : 32,
+				"parent" : 0
+			},
+			{
+				"command" : 1,
+				"file" : 0,
+				"line" : 192,
+				"parent" : 0
+			}
+		]
+	},
+	"compileGroups" : 
+	[
+		{
+			"compileCommandFragments" : 
+			[
+				{
+					"fragment" : "-g -DANDROID -fdata-sections -ffunction-sections -funwind-tables -fstack-protector-strong -no-canonical-prefixes -D_FORTIFY_SOURCE=2 -Wformat -Werror=format-security  -std=c++11 -frtti -fexceptions -fopenmp -std=c++11 -fopenmp -O2 -DNDEBUG  -fPIC"
+				}
+			],
+			"includes" : 
+			[
+				{
+					"backtrace" : 2,
+					"path" : "F:/Andriod Program/ORB-SLAM2-based-AR-on-Android-master/app/src/main/cpp"
+				},
+				{
+					"backtrace" : 2,
+					"path" : "F:/Andriod Program/ORB-SLAM2-based-AR-on-Android-master/app/src/main/cpp/ORB/include"
+				},
+				{
+					"backtrace" : 2,
+					"path" : "F:/Andriod Program/ORB-SLAM2-based-AR-on-Android-master/app/src/main/cpp/ORB"
+				},
+				{
+					"backtrace" : 2,
+					"path" : "F:/Andriod Program/ORB-SLAM2-based-AR-on-Android-master/app/src/main/cpp/Eigen"
+				},
+				{
+					"backtrace" : 2,
+					"path" : "F:/Andriod Program/ORB-SLAM2-based-AR-on-Android-master/app/src/main/cpp/Eigen/src"
+				},
+				{
+					"backtrace" : 3,
+					"path" : "F:/BaiduNetdiskDownload/opencv-3.2.0-android-sdk (1)/OpenCV-android-sdk/sdk/native/jni/include"
+				},
+				{
+					"backtrace" : 3,
+					"path" : "F:/BaiduNetdiskDownload/opencv-3.2.0-android-sdk (1)/OpenCV-android-sdk/sdk/native/jni/include/opencv"
+				}
+			],
+			"language" : "CXX",
+			"sourceIndexes" : 
+			[
+				8,
+				9,
+				10,
+				11,
+				12,
+				13
+			],
+			"sysroot" : 
+			{
+				"path" : "C:/Users/ROG/AppData/Local/Android/Sdk/ndk/21.4.7075529/toolchains/llvm/prebuilt/windows-x86_64/sysroot"
+			}
+		}
+	],
+	"id" : "DBoW2::@6890427a1f51a3e7e1df",
+	"name" : "DBoW2",
+	"nameOnDisk" : "libDBoW2.a",
+	"paths" : 
+	{
+		"build" : ".",
+		"source" : "."
+	},
+	"sourceGroups" : 
+	[
+		{
+			"name" : "Header Files",
+			"sourceIndexes" : 
+			[
+				0,
+				1,
+				2,
+				3,
+				4,
+				5,
+				6,
+				7
+			]
+		},
+		{
+			"name" : "Source Files",
+			"sourceIndexes" : 
+			[
+				8,
+				9,
+				10,
+				11,
+				12,
+				13
+			]
+		}
+	],
+	"sources" : 
+	[
+		{
+			"backtrace" : 1,
+			"path" : "src/main/cpp/ORB/Thirdparty/DBoW2/DBoW2/BowVector.h",
+			"sourceGroupIndex" : 0
+		},
+		{
+			"backtrace" : 1,
+			"path" : "src/main/cpp/ORB/Thirdparty/DBoW2/DBoW2/FORB.h",
+			"sourceGroupIndex" : 0
+		},
+		{
+			"backtrace" : 1,
+			"path" : "src/main/cpp/ORB/Thirdparty/DBoW2/DBoW2/FClass.h",
+			"sourceGroupIndex" : 0
+		},
+		{
+			"backtrace" : 1,
+			"path" : "src/main/cpp/ORB/Thirdparty/DBoW2/DBoW2/FeatureVector.h",
+			"sourceGroupIndex" : 0
+		},
+		{
+			"backtrace" : 1,
+			"path" : "src/main/cpp/ORB/Thirdparty/DBoW2/DBoW2/ScoringObject.h",
+			"sourceGroupIndex" : 0
+		},
+		{
+			"backtrace" : 1,
+			"path" : "src/main/cpp/ORB/Thirdparty/DBoW2/DBoW2/TemplatedVocabulary.h",
+			"sourceGroupIndex" : 0
+		},
+		{
+			"backtrace" : 1,
+			"path" : "src/main/cpp/ORB/Thirdparty/DBoW2/DUtils/Random.h",
+			"sourceGroupIndex" : 0
+		},
+		{
+			"backtrace" : 1,
+			"path" : "src/main/cpp/ORB/Thirdparty/DBoW2/DUtils/Timestamp.h",
+			"sourceGroupIndex" : 0
+		},
+		{
+			"backtrace" : 1,
+			"compileGroupIndex" : 0,
+			"path" : "src/main/cpp/ORB/Thirdparty/DBoW2/DBoW2/BowVector.cpp",
+			"sourceGroupIndex" : 1
+		},
+		{
+			"backtrace" : 1,
+			"compileGroupIndex" : 0,
+			"path" : "src/main/cpp/ORB/Thirdparty/DBoW2/DBoW2/FORB.cpp",
+			"sourceGroupIndex" : 1
+		},
+		{
+			"backtrace" : 1,
+			"compileGroupIndex" : 0,
+			"path" : "src/main/cpp/ORB/Thirdparty/DBoW2/DBoW2/FeatureVector.cpp",
+			"sourceGroupIndex" : 1
+		},
+		{
+			"backtrace" : 1,
+			"compileGroupIndex" : 0,
+			"path" : "src/main/cpp/ORB/Thirdparty/DBoW2/DBoW2/ScoringObject.cpp",
+			"sourceGroupIndex" : 1
+		},
+		{
+			"backtrace" : 1,
+			"compileGroupIndex" : 0,
+			"path" : "src/main/cpp/ORB/Thirdparty/DBoW2/DUtils/Random.cpp",
+			"sourceGroupIndex" : 1
+		},
+		{
+			"backtrace" : 1,
+			"compileGroupIndex" : 0,
+			"path" : "src/main/cpp/ORB/Thirdparty/DBoW2/DUtils/Timestamp.cpp",
+			"sourceGroupIndex" : 1
+		}
+	],
+	"type" : "STATIC_LIBRARY"
+}

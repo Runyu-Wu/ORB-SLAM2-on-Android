@@ -6,8 +6,8 @@
 6
 7    <uses-sdk
 8        android:minSdkVersion="8"
-8-->/home/leador/androidSLAMProjectExample/ORB-SLAM2-based-AR-on-Android-master/openCVLibrary320/src/main/AndroidManifest.xml
-9        android:targetSdkVersion="21" />
-9-->/home/leador/androidSLAMProjectExample/ORB-SLAM2-based-AR-on-Android-master/openCVLibrary320/src/main/AndroidManifest.xml
+8-->F:\ORB-SLAM2-based-AR-on-Android-master\openCVLibrary320\src\main\AndroidManifest.xml
+9        android:targetSdkVersion="33" />
+9-->F:\ORB-SLAM2-based-AR-on-Android-master\openCVLibrary320\src\main\AndroidManifest.xml
 10
 11</manifest>

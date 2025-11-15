@@ -24,7 +24,8 @@
 #include "Optimizer.h"
 
 #include <unistd.h>
-#include<mutex>
+#include <mutex>
+#include <chrono>
 
 #include <android/log.h>
 #define  LOG_TAG    "LocalMapping.cc@@@@@@native-dev"
@@ -53,33 +54,43 @@ void LocalMapping::SetTracker(Tracking *pTracker)
 
 void LocalMapping::Run()
 {
-
     mbFinished = false;
+
+    using clock = std::chrono::steady_clock;
+    auto lastBusyLog   = clock::now();
+    auto lastIdleLog   = clock::now();
+    const auto busyLogIntervalMs = 500; // 节流：忙状态日志最少 0.5s 一次
+    const auto idleLogIntervalMs = 2000; // 空闲日志 2s 一次
 
     while(1)
     {
-        // Tracking will see that Local Mapping is busy
-        LOGI("Local Mapping is busy, Set Accept Key Frames False!!!");
-        SetAcceptKeyFrames(false);//if localmapping, refuse new keyframe
+        bool hasKF = CheckNewKeyFrames();
 
-        // Check if there are keyframes in the queue
-        if(CheckNewKeyFrames())
+        if(hasKF)
         {
-            // BoW conversion and insertion in Map
+            if(AcceptKeyFrames())
+            {
+                // 只有从可接受 -> 不可接受状态时才打印一次
+                auto now = clock::now();
+                if(std::chrono::duration_cast<std::chrono::milliseconds>(now - lastBusyLog).count() > busyLogIntervalMs)
+                {
+                    LOGI("Local Mapping busy: stop accepting new keyframes");
+                    lastBusyLog = now;
+                }
+                SetAcceptKeyFrames(false);
+            }
+
             LOGI(" Process New Key Frame!!!");
             ProcessNewKeyFrame();
 
-            // Check recent MapPoints
             LOGI(" Map Point Culling!!!");
             MapPointCulling();
 
-            // Triangulate new MapPoints
             LOGI(" Create New Map Points!!!");
             CreateNewMapPoints();
 
             if(!CheckNewKeyFrames())
             {
-                // Find more matches in neighbor keyframes and fuse point duplications
                 LOGI(" Search In Neighbors!!!");
                 SearchInNeighbors();
             }
@@ -88,42 +99,49 @@ void LocalMapping::Run()
 
             if(!CheckNewKeyFrames() && !stopRequested())
             {
-                // Local BA
                 if(mpMap->KeyFramesInMap()>2){
                     LOGI(" Local Bundle Adjustment!!!");
                     Optimizer::LocalBundleAdjustment(mpCurrentKeyFrame,&mbAbortBA, mpMap);
                 }
-
-
-                // Check redundant local Keyframes
                 LOGI(" Key Frame Culling !!!");
-                KeyFrameCulling();  //剔除冗余关键帧
+                KeyFrameCulling();
             }
+
             LOGI(" Insert Key Frame !!!");
-            mpLoopCloser->InsertKeyFrame(mpCurrentKeyFrame);    //把当前帧插入到局部闭环检测队列里
+            mpLoopCloser->InsertKeyFrame(mpCurrentKeyFrame);
+
+            // 处理完成，重新允许插入
+            SetAcceptKeyFrames(true);
         }
         else if(Stop())
         {
-            // Safe area to stop
             while(isStopped() && !CheckFinish())
             {
-                LOGE(" Stoped or Not Finished !!!");
-                usleep(3000);
+                LOGE(" Stopped or Not Finished !!!");
+                usleep(5000);
             }
             if(CheckFinish())
                 break;
         }
+        else
+        {
+            // 空闲状态下节流输出
+            auto now = clock::now();
+            if(std::chrono::duration_cast<std::chrono::milliseconds>(now - lastIdleLog).count() > idleLogIntervalMs)
+            {
+                lastIdleLog = now;
+                if(!AcceptKeyFrames())
+                    SetAcceptKeyFrames(true);
+                LOGI(" Local Mapping idle (accepting keyframes)");
+            }
+        }
 
         ResetIfRequested();
-
-        // Tracking will see that Local Mapping is busy
-        LOGI(" Set Accept Key Frames !!!");
-        SetAcceptKeyFrames(true);
 
         if(CheckFinish())
             break;
 
-        usleep(3000);
+        usleep(5000); // 适当放大休眠降低空转 CPU
     }
     LOGE(" Set Finish !!!");
     SetFinish();

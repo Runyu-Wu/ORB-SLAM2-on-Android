@@ -1,0 +1,87 @@
+{
+	"configurations" : 
+	[
+		{
+			"directories" : 
+			[
+				{
+					"build" : ".",
+					"jsonFile" : "directory-.-Release-d0094a50bb2071803777.json",
+					"minimumCMakeVersion" : 
+					{
+						"string" : "3.6.0"
+					},
+					"projectIndex" : 0,
+					"source" : ".",
+					"targetIndexes" : 
+					[
+						0,
+						1,
+						2,
+						3
+					]
+				}
+			],
+			"name" : "Release",
+			"projects" : 
+			[
+				{
+					"directoryIndexes" : 
+					[
+						0
+					],
+					"name" : "ORBSLAM2",
+					"targetIndexes" : 
+					[
+						0,
+						1,
+						2,
+						3
+					]
+				}
+			],
+			"targets" : 
+			[
+				{
+					"directoryIndex" : 0,
+					"id" : "DBoW2::@6890427a1f51a3e7e1df",
+					"jsonFile" : "target-DBoW2-Release-fc44b3c5664035aad6f4.json",
+					"name" : "DBoW2",
+					"projectIndex" : 0
+				},
+				{
+					"directoryIndex" : 0,
+					"id" : "ORBSLAM2::@6890427a1f51a3e7e1df",
+					"jsonFile" : "target-ORBSLAM2-Release-58e208ec27fe302420da.json",
+					"name" : "ORBSLAM2",
+					"projectIndex" : 0
+				},
+				{
+					"directoryIndex" : 0,
+					"id" : "g2o::@6890427a1f51a3e7e1df",
+					"jsonFile" : "target-g2o-Release-ee0c40a739591d8d06c1.json",
+					"name" : "g2o",
+					"projectIndex" : 0
+				},
+				{
+					"directoryIndex" : 0,
+					"id" : "native-lib::@6890427a1f51a3e7e1df",
+					"jsonFile" : "target-native-lib-Release-7373f5231d7e9ac999c8.json",
+					"name" : "native-lib",
+					"projectIndex" : 0
+				}
+			]
+		}
+	],
+	"kind" : "codemodel",
+	"paths" : 
+	{
+		"build" : "G:/ORB-SLAM2-based-AR-on-Android-master/app/.cxx/Debug/6ti6s1h2/arm64-v8a",
+		"source" : "G:/ORB-SLAM2-based-AR-on-Android-master/app"
+	},
+	"version" : 
+	{
+		"major" : 2,
+		"minor" : 3
+	}
+}

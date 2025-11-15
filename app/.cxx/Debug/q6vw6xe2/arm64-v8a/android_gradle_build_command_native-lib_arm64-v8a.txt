@@ -1,0 +1,7 @@
+Executable : C:\Users\ROG\AppData\Local\Android\Sdk\cmake\3.22.1\bin\ninja.exe
+arguments : 
+-C
+F:\Andriod Program\ORB-SLAM2-based-AR-on-Android-master\app\.cxx\Debug\q6vw6xe2\arm64-v8a
+native-lib
+jvmArgs : 
+

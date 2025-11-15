@@ -23,7 +23,7 @@
 #include "System.h"
 #include "Converter.h"
 #include <thread>
-//#include <pangolin/pangolin.h>
+#include "PangolinWrapper.h"
 #include <iomanip>
 #include <unistd.h>
 #include<ctime>
@@ -500,6 +500,13 @@ namespace ORB_SLAM2 {
     vector<cv::KeyPoint> System::GetTrackedKeyPointsUn() {
         unique_lock<mutex> lock(mMutexState);
         return mTrackedKeyPointsUn;
+    }
+
+    vector<MapPoint*> System::GetAllMapPoints() {
+        if (!mpMap) {
+            return vector<MapPoint*>();
+        }
+        return mpMap->GetAllMapPoints();
     }
 
 } //namespace ORB_SLAM

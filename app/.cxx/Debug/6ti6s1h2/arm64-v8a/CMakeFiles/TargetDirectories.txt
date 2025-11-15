@@ -1,0 +1,6 @@
+G:/ORB-SLAM2-based-AR-on-Android-master/app/.cxx/Debug/6ti6s1h2/arm64-v8a/CMakeFiles/g2o.dir
+G:/ORB-SLAM2-based-AR-on-Android-master/app/.cxx/Debug/6ti6s1h2/arm64-v8a/CMakeFiles/DBoW2.dir
+G:/ORB-SLAM2-based-AR-on-Android-master/app/.cxx/Debug/6ti6s1h2/arm64-v8a/CMakeFiles/ORBSLAM2.dir
+G:/ORB-SLAM2-based-AR-on-Android-master/app/.cxx/Debug/6ti6s1h2/arm64-v8a/CMakeFiles/native-lib.dir
+G:/ORB-SLAM2-based-AR-on-Android-master/app/.cxx/Debug/6ti6s1h2/arm64-v8a/CMakeFiles/edit_cache.dir
+G:/ORB-SLAM2-based-AR-on-Android-master/app/.cxx/Debug/6ti6s1h2/arm64-v8a/CMakeFiles/rebuild_cache.dir

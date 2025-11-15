@@ -2,6 +2,12 @@
 // Created by ys on 2017/6/20.
 //
 
+/*
+ * 版权所有 (C) 2025 吴润裕、邢家伟
+ * 杭州电子科技大学
+ * 本软件为原创作品，未经授权不得转载或用于商业用途
+ */
+
 #include "Frame.h"
 float Frame::perimeter(const vector<Point2f> &a)
 {

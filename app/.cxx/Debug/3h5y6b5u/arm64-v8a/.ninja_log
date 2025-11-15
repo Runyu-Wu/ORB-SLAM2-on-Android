@@ -1,0 +1,4 @@
+# ninja log v5
+0	6437	7804945220000000	CMakeFiles/native-lib.dir/src/main/cpp/native-lib-simple.cpp.o	ac0682f11a4770c4
+6457	6627	7804945280000000	../../../../build/intermediates/cxx/Debug/3h5y6b5u/obj/arm64-v8a/libnative-lib.so	ecd536772c7541ec
+1	3766	7804949820000000	CMakeFiles/native-lib.dir/src/main/cpp/native-lib.cpp.o	b1a68ca8f54d7530

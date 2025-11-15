@@ -1,0 +1,420 @@
+{
+	"artifacts" : 
+	[
+		{
+			"path" : "F:/Andriod Program/ORB-SLAM2-based-AR-on-Android-master/app/build/intermediates/cxx/Debug/q6vw6xe2/obj/arm64-v8a/libnative-lib.so"
+		}
+	],
+	"backtrace" : 1,
+	"backtraceGraph" : 
+	{
+		"commands" : 
+		[
+			"add_library",
+			"target_link_libraries",
+			"include_directories"
+		],
+		"files" : 
+		[
+			"CMakeLists.txt"
+		],
+		"nodes" : 
+		[
+			{
+				"file" : 0
+			},
+			{
+				"command" : 0,
+				"file" : 0,
+				"line" : 162,
+				"parent" : 0
+			},
+			{
+				"command" : 1,
+				"file" : 0,
+				"line" : 196,
+				"parent" : 0
+			},
+			{
+				"command" : 2,
+				"file" : 0,
+				"line" : 32,
+				"parent" : 0
+			},
+			{
+				"command" : 2,
+				"file" : 0,
+				"line" : 192,
+				"parent" : 0
+			}
+		]
+	},
+	"compileGroups" : 
+	[
+		{
+			"compileCommandFragments" : 
+			[
+				{
+					"fragment" : "-g -DANDROID -fdata-sections -ffunction-sections -funwind-tables -fstack-protector-strong -no-canonical-prefixes -D_FORTIFY_SOURCE=2 -Wformat -Werror=format-security  -std=c++11 -frtti -fexceptions -fopenmp -std=c++11 -fopenmp -O2 -DNDEBUG  -fPIC"
+				}
+			],
+			"defines" : 
+			[
+				{
+					"define" : "native_lib_EXPORTS"
+				}
+			],
+			"includes" : 
+			[
+				{
+					"backtrace" : 3,
+					"path" : "F:/Andriod Program/ORB-SLAM2-based-AR-on-Android-master/app/src/main/cpp"
+				},
+				{
+					"backtrace" : 3,
+					"path" : "F:/Andriod Program/ORB-SLAM2-based-AR-on-Android-master/app/src/main/cpp/ORB/include"
+				},
+				{
+					"backtrace" : 3,
+					"path" : "F:/Andriod Program/ORB-SLAM2-based-AR-on-Android-master/app/src/main/cpp/ORB"
+				},
+				{
+					"backtrace" : 3,
+					"path" : "F:/Andriod Program/ORB-SLAM2-based-AR-on-Android-master/app/src/main/cpp/Eigen"
+				},
+				{
+					"backtrace" : 3,
+					"path" : "F:/Andriod Program/ORB-SLAM2-based-AR-on-Android-master/app/src/main/cpp/Eigen/src"
+				},
+				{
+					"backtrace" : 4,
+					"isSystem" : true,
+					"path" : "F:/OpenCV-android-sdk/sdk/native/jni/include"
+				}
+			],
+			"language" : "CXX",
+			"sourceIndexes" : 
+			[
+				0,
+				1,
+				2,
+				3,
+				4,
+				5
+			],
+			"sysroot" : 
+			{
+				"path" : "C:/Users/ROG/AppData/Local/Android/Sdk/ndk/21.4.7075529/toolchains/llvm/prebuilt/windows-x86_64/sysroot"
+			}
+		}
+	],
+	"dependencies" : 
+	[
+		{
+			"backtrace" : 2,
+			"id" : "ORBSLAM2::@6890427a1f51a3e7e1df"
+		},
+		{
+			"backtrace" : 2,
+			"id" : "g2o::@6890427a1f51a3e7e1df"
+		},
+		{
+			"backtrace" : 2,
+			"id" : "DBoW2::@6890427a1f51a3e7e1df"
+		}
+	],
+	"id" : "native-lib::@6890427a1f51a3e7e1df",
+	"link" : 
+	{
+		"commandFragments" : 
+		[
+			{
+				"fragment" : "-Wl,--exclude-libs,libgcc.a -Wl,--exclude-libs,libgcc_real.a -Wl,--exclude-libs,libatomic.a -static-libstdc++ -Wl,--build-id -Wl,--fatal-warnings -Wl,--no-undefined -Qunused-arguments",
+				"role" : "flags"
+			},
+			{
+				"backtrace" : 2,
+				"fragment" : "C:\\Users\\ROG\\AppData\\Local\\Android\\Sdk\\ndk\\21.4.7075529\\toolchains\\llvm\\prebuilt\\windows-x86_64\\sysroot\\usr\\lib\\aarch64-linux-android\\30\\liblog.so",
+				"role" : "libraries"
+			},
+			{
+				"backtrace" : 2,
+				"fragment" : "libORBSLAM2.a",
+				"role" : "libraries"
+			},
+			{
+				"backtrace" : 2,
+				"fragment" : "F:\\OpenCV-android-sdk\\sdk\\native\\staticlibs\\arm64-v8a\\libopencv_calib3d.a",
+				"role" : "libraries"
+			},
+			{
+				"backtrace" : 2,
+				"fragment" : "F:\\OpenCV-android-sdk\\sdk\\native\\staticlibs\\arm64-v8a\\libopencv_core.a",
+				"role" : "libraries"
+			},
+			{
+				"backtrace" : 2,
+				"fragment" : "F:\\OpenCV-android-sdk\\sdk\\native\\staticlibs\\arm64-v8a\\libopencv_dnn.a",
+				"role" : "libraries"
+			},
+			{
+				"backtrace" : 2,
+				"fragment" : "F:\\OpenCV-android-sdk\\sdk\\native\\staticlibs\\arm64-v8a\\libopencv_features2d.a",
+				"role" : "libraries"
+			},
+			{
+				"backtrace" : 2,
+				"fragment" : "F:\\OpenCV-android-sdk\\sdk\\native\\staticlibs\\arm64-v8a\\libopencv_flann.a",
+				"role" : "libraries"
+			},
+			{
+				"backtrace" : 2,
+				"fragment" : "F:\\OpenCV-android-sdk\\sdk\\native\\staticlibs\\arm64-v8a\\libopencv_gapi.a",
+				"role" : "libraries"
+			},
+			{
+				"backtrace" : 2,
+				"fragment" : "F:\\OpenCV-android-sdk\\sdk\\native\\staticlibs\\arm64-v8a\\libopencv_highgui.a",
+				"role" : "libraries"
+			},
+			{
+				"backtrace" : 2,
+				"fragment" : "F:\\OpenCV-android-sdk\\sdk\\native\\staticlibs\\arm64-v8a\\libopencv_imgcodecs.a",
+				"role" : "libraries"
+			},
+			{
+				"backtrace" : 2,
+				"fragment" : "F:\\OpenCV-android-sdk\\sdk\\native\\staticlibs\\arm64-v8a\\libopencv_imgproc.a",
+				"role" : "libraries"
+			},
+			{
+				"backtrace" : 2,
+				"fragment" : "F:\\OpenCV-android-sdk\\sdk\\native\\staticlibs\\arm64-v8a\\libopencv_ml.a",
+				"role" : "libraries"
+			},
+			{
+				"backtrace" : 2,
+				"fragment" : "F:\\OpenCV-android-sdk\\sdk\\native\\staticlibs\\arm64-v8a\\libopencv_objdetect.a",
+				"role" : "libraries"
+			},
+			{
+				"backtrace" : 2,
+				"fragment" : "F:\\OpenCV-android-sdk\\sdk\\native\\staticlibs\\arm64-v8a\\libopencv_photo.a",
+				"role" : "libraries"
+			},
+			{
+				"backtrace" : 2,
+				"fragment" : "F:\\OpenCV-android-sdk\\sdk\\native\\staticlibs\\arm64-v8a\\libopencv_stitching.a",
+				"role" : "libraries"
+			},
+			{
+				"backtrace" : 2,
+				"fragment" : "F:\\OpenCV-android-sdk\\sdk\\native\\staticlibs\\arm64-v8a\\libopencv_video.a",
+				"role" : "libraries"
+			},
+			{
+				"backtrace" : 2,
+				"fragment" : "F:\\OpenCV-android-sdk\\sdk\\native\\staticlibs\\arm64-v8a\\libopencv_videoio.a",
+				"role" : "libraries"
+			},
+			{
+				"fragment" : "libDBoW2.a",
+				"role" : "libraries"
+			},
+			{
+				"fragment" : "libg2o.a",
+				"role" : "libraries"
+			},
+			{
+				"fragment" : "F:\\OpenCV-android-sdk\\sdk\\native\\3rdparty\\libs\\arm64-v8a\\libade.a",
+				"role" : "libraries"
+			},
+			{
+				"backtrace" : 2,
+				"fragment" : "F:\\OpenCV-android-sdk\\sdk\\native\\staticlibs\\arm64-v8a\\libopencv_imgcodecs.a",
+				"role" : "libraries"
+			},
+			{
+				"fragment" : "F:\\OpenCV-android-sdk\\sdk\\native\\3rdparty\\libs\\arm64-v8a\\liblibjpeg-turbo.a",
+				"role" : "libraries"
+			},
+			{
+				"fragment" : "F:\\OpenCV-android-sdk\\sdk\\native\\3rdparty\\libs\\arm64-v8a\\liblibwebp.a",
+				"role" : "libraries"
+			},
+			{
+				"fragment" : "F:\\OpenCV-android-sdk\\sdk\\native\\3rdparty\\libs\\arm64-v8a\\liblibpng.a",
+				"role" : "libraries"
+			},
+			{
+				"fragment" : "F:\\OpenCV-android-sdk\\sdk\\native\\3rdparty\\libs\\arm64-v8a\\liblibtiff.a",
+				"role" : "libraries"
+			},
+			{
+				"fragment" : "F:\\OpenCV-android-sdk\\sdk\\native\\3rdparty\\libs\\arm64-v8a\\liblibopenjp2.a",
+				"role" : "libraries"
+			},
+			{
+				"fragment" : "F:\\OpenCV-android-sdk\\sdk\\native\\3rdparty\\libs\\arm64-v8a\\libIlmImf.a",
+				"role" : "libraries"
+			},
+			{
+				"fragment" : "-landroid -llog -lmediandk",
+				"role" : "libraries"
+			},
+			{
+				"backtrace" : 2,
+				"fragment" : "F:\\OpenCV-android-sdk\\sdk\\native\\staticlibs\\arm64-v8a\\libopencv_dnn.a",
+				"role" : "libraries"
+			},
+			{
+				"fragment" : "F:\\OpenCV-android-sdk\\sdk\\native\\3rdparty\\libs\\arm64-v8a\\liblibprotobuf.a",
+				"role" : "libraries"
+			},
+			{
+				"fragment" : "-landroid",
+				"role" : "libraries"
+			},
+			{
+				"fragment" : "-llog",
+				"role" : "libraries"
+			},
+			{
+				"fragment" : "F:\\OpenCV-android-sdk\\sdk\\native\\3rdparty\\libs\\arm64-v8a\\libquirc.a",
+				"role" : "libraries"
+			},
+			{
+				"backtrace" : 2,
+				"fragment" : "F:\\OpenCV-android-sdk\\sdk\\native\\staticlibs\\arm64-v8a\\libopencv_calib3d.a",
+				"role" : "libraries"
+			},
+			{
+				"backtrace" : 2,
+				"fragment" : "F:\\OpenCV-android-sdk\\sdk\\native\\staticlibs\\arm64-v8a\\libopencv_features2d.a",
+				"role" : "libraries"
+			},
+			{
+				"backtrace" : 2,
+				"fragment" : "F:\\OpenCV-android-sdk\\sdk\\native\\staticlibs\\arm64-v8a\\libopencv_flann.a",
+				"role" : "libraries"
+			},
+			{
+				"backtrace" : 2,
+				"fragment" : "F:\\OpenCV-android-sdk\\sdk\\native\\staticlibs\\arm64-v8a\\libopencv_imgproc.a",
+				"role" : "libraries"
+			},
+			{
+				"backtrace" : 2,
+				"fragment" : "F:\\OpenCV-android-sdk\\sdk\\native\\staticlibs\\arm64-v8a\\libopencv_core.a",
+				"role" : "libraries"
+			},
+			{
+				"fragment" : "F:\\OpenCV-android-sdk\\sdk\\native\\3rdparty\\libs\\arm64-v8a\\libtbb.a",
+				"role" : "libraries"
+			},
+			{
+				"fragment" : "-lc",
+				"role" : "libraries"
+			},
+			{
+				"fragment" : "-lz",
+				"role" : "libraries"
+			},
+			{
+				"fragment" : "F:\\OpenCV-android-sdk\\sdk\\native\\3rdparty\\libs\\arm64-v8a\\libcpufeatures.a",
+				"role" : "libraries"
+			},
+			{
+				"fragment" : "F:\\OpenCV-android-sdk\\sdk\\native\\3rdparty\\libs\\arm64-v8a\\libittnotify.a",
+				"role" : "libraries"
+			},
+			{
+				"fragment" : "-ldl",
+				"role" : "libraries"
+			},
+			{
+				"fragment" : "-lm",
+				"role" : "libraries"
+			},
+			{
+				"fragment" : "-llog",
+				"role" : "libraries"
+			},
+			{
+				"fragment" : "F:\\OpenCV-android-sdk\\sdk\\native\\3rdparty\\libs\\arm64-v8a\\libtegra_hal.a",
+				"role" : "libraries"
+			},
+			{
+				"fragment" : "-latomic -lm",
+				"role" : "libraries"
+			}
+		],
+		"language" : "CXX",
+		"sysroot" : 
+		{
+			"path" : "C:/Users/ROG/AppData/Local/Android/Sdk/ndk/21.4.7075529/toolchains/llvm/prebuilt/windows-x86_64/sysroot"
+		}
+	},
+	"name" : "native-lib",
+	"nameOnDisk" : "libnative-lib.so",
+	"paths" : 
+	{
+		"build" : ".",
+		"source" : "."
+	},
+	"sourceGroups" : 
+	[
+		{
+			"name" : "Source Files",
+			"sourceIndexes" : 
+			[
+				0,
+				1,
+				2,
+				3,
+				4,
+				5
+			]
+		}
+	],
+	"sources" : 
+	[
+		{
+			"backtrace" : 1,
+			"compileGroupIndex" : 0,
+			"path" : "src/main/cpp/native-lib.cpp",
+			"sourceGroupIndex" : 0
+		},
+		{
+			"backtrace" : 1,
+			"compileGroupIndex" : 0,
+			"path" : "src/main/cpp/Plane.cpp",
+			"sourceGroupIndex" : 0
+		},
+		{
+			"backtrace" : 1,
+			"compileGroupIndex" : 0,
+			"path" : "src/main/cpp/Frame.cpp",
+			"sourceGroupIndex" : 0
+		},
+		{
+			"backtrace" : 1,
+			"compileGroupIndex" : 0,
+			"path" : "src/main/cpp/Marker.cpp",
+			"sourceGroupIndex" : 0
+		},
+		{
+			"backtrace" : 1,
+			"compileGroupIndex" : 0,
+			"path" : "src/main/cpp/Process.cpp",
+			"sourceGroupIndex" : 0
+		},
+		{
+			"backtrace" : 1,
+			"compileGroupIndex" : 0,
+			"path" : "src/main/cpp/Camera.cpp",
+			"sourceGroupIndex" : 0
+		}
+	],
+	"type" : "SHARED_LIBRARY"
+}

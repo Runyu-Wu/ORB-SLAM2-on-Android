@@ -1,0 +1,25 @@
+                    Executable : C:\Users\ROG\AppData\Local\Android\Sdk\cmake\3.22.1\bin\cmake.exe
+arguments : 
+-HF:\Andriod Program\ORB-SLAM2-based-AR-on-Android-master\app
+-DCMAKE_SYSTEM_NAME=Android
+-DCMAKE_EXPORT_COMPILE_COMMANDS=ON
+-DCMAKE_SYSTEM_VERSION=30
+-DANDROID_PLATFORM=android-30
+-DANDROID_ABI=arm64-v8a
+-DCMAKE_ANDROID_ARCH_ABI=arm64-v8a
+-DANDROID_NDK=C:\Users\ROG\AppData\Local\Android\Sdk\ndk\21.4.7075529
+-DCMAKE_ANDROID_NDK=C:\Users\ROG\AppData\Local\Android\Sdk\ndk\21.4.7075529
+-DCMAKE_TOOLCHAIN_FILE=C:\Users\ROG\AppData\Local\Android\Sdk\ndk\21.4.7075529\build\cmake\android.toolchain.cmake
+-DCMAKE_MAKE_PROGRAM=C:\Users\ROG\AppData\Local\Android\Sdk\cmake\3.22.1\bin\ninja.exe
+-DCMAKE_CXX_FLAGS=-std=c++11 -frtti -fexceptions -fopenmp
+-DCMAKE_LIBRARY_OUTPUT_DIRECTORY=F:\Andriod Program\ORB-SLAM2-based-AR-on-Android-master\app\build\intermediates\cxx\Debug\q6vw6xe2\obj\arm64-v8a
+-DCMAKE_RUNTIME_OUTPUT_DIRECTORY=F:\Andriod Program\ORB-SLAM2-based-AR-on-Android-master\app\build\intermediates\cxx\Debug\q6vw6xe2\obj\arm64-v8a
+-DCMAKE_BUILD_TYPE=Debug
+-BF:\Andriod Program\ORB-SLAM2-based-AR-on-Android-master\app\.cxx\Debug\q6vw6xe2\arm64-v8a
+-GNinja
+-DANDROID_STL=c++_static
+jvmArgs : 
+
+
+                    Build command args: []
+                    Version: 2

@@ -1,0 +1,255 @@
+<?xml version="1.0" encoding="utf-8"?>
+<RelativeLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="#101010">
+
+    <!-- OpenGL Surface View -->
+    <android.opengl.GLSurfaceView
+        android:id="@+id/glSurfaceView"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent" />
+
+    <!-- Left Control Panel - X and Y Rotation (Scrollable) -->
+    <ScrollView
+        android:layout_width="wrap_content"
+        android:layout_height="match_parent"
+        android:layout_alignParentLeft="true"
+        android:layout_marginTop="50dp"
+        android:layout_marginLeft="10dp"
+        android:layout_marginBottom="20dp"
+        android:fillViewport="false"
+        android:scrollbars="vertical"
+        android:fadeScrollbars="false">
+
+        <LinearLayout
+            android:id="@+id/leftControlPanel"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:background="#DD000000"
+            android:elevation="4dp"
+            android:orientation="vertical"
+            android:padding="10dp">
+
+        <!-- X Axis Rotation -->
+        <TextView
+            android:layout_width="50dp"
+            android:layout_height="wrap_content"
+            android:background="#20FFFFFF"
+            android:gravity="center"
+            android:padding="2dp"
+            android:text="俯仰"
+            android:textColor="#FFDDDD"
+            android:textSize="10sp"
+            android:textStyle="bold" />
+
+        <Button
+            android:id="@+id/btnXPlus"
+            android:layout_width="50dp"
+            android:layout_height="50dp"
+            android:layout_marginTop="5dp"
+            android:layout_marginBottom="4dp"
+            android:background="#FF5555"
+            android:elevation="2dp"
+            android:text="↑"
+            android:textColor="#FFFFFF"
+            android:textSize="22sp"
+            android:textStyle="bold" />
+
+        <Button
+            android:id="@+id/btnXMinus"
+            android:layout_width="50dp"
+            android:layout_height="50dp"
+            android:layout_marginBottom="12dp"
+            android:background="#FF5555"
+            android:elevation="2dp"
+            android:text="↓"
+            android:textColor="#FFFFFF"
+            android:textSize="22sp"
+            android:textStyle="bold" />
+
+        <!-- Y Axis Rotation -->
+        <TextView
+            android:layout_width="50dp"
+            android:layout_height="wrap_content"
+            android:background="#20FFFFFF"
+            android:gravity="center"
+            android:padding="2dp"
+            android:text="旋转"
+            android:textColor="#DDFFDD"
+            android:textSize="10sp"
+            android:textStyle="bold" />
+
+        <Button
+            android:id="@+id/btnYPlus"
+            android:layout_width="50dp"
+            android:layout_height="50dp"
+            android:layout_marginTop="5dp"
+            android:layout_marginBottom="4dp"
+            android:background="#55FF55"
+            android:elevation="2dp"
+            android:text="←"
+            android:textColor="#FFFFFF"
+            android:textSize="22sp"
+            android:textStyle="bold" />
+
+        <Button
+            android:id="@+id/btnYMinus"
+            android:layout_width="50dp"
+            android:layout_height="50dp"
+            android:background="#55FF55"
+            android:elevation="2dp"
+            android:text="→"
+            android:textColor="#FFFFFF"
+            android:textSize="22sp"
+            android:textStyle="bold" />
+
+        </LinearLayout>
+
+    </ScrollView>
+
+    <!-- Right Control Panel - Z Zoom and Reset (Scrollable) -->
+    <ScrollView
+        android:layout_width="wrap_content"
+        android:layout_height="match_parent"
+        android:layout_alignParentRight="true"
+        android:layout_marginTop="50dp"
+        android:layout_marginRight="10dp"
+        android:layout_marginBottom="20dp"
+        android:fillViewport="false"
+        android:scrollbars="vertical"
+        android:fadeScrollbars="false">
+
+        <LinearLayout
+            android:id="@+id/rightControlPanel"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:background="#DD000000"
+            android:elevation="4dp"
+            android:orientation="vertical"
+            android:padding="10dp">
+
+        <!-- Z Axis (Zoom) -->
+        <TextView
+            android:layout_width="60dp"
+            android:layout_height="wrap_content"
+            android:background="#20FFFFFF"
+            android:gravity="center"
+            android:padding="2dp"
+            android:text="缩放"
+            android:textColor="#DDDDFF"
+            android:textSize="10sp"
+            android:textStyle="bold" />
+
+        <Button
+            android:id="@+id/btnZPlus"
+            android:layout_width="60dp"
+            android:layout_height="50dp"
+            android:layout_marginTop="5dp"
+            android:layout_marginBottom="4dp"
+            android:background="#5555FF"
+            android:elevation="2dp"
+            android:text="+"
+            android:textColor="#FFFFFF"
+            android:textSize="26sp"
+            android:textStyle="bold" />
+
+        <Button
+            android:id="@+id/btnZMinus"
+            android:layout_width="60dp"
+            android:layout_height="50dp"
+            android:layout_marginBottom="12dp"
+            android:background="#5555FF"
+            android:elevation="2dp"
+            android:text="−"
+            android:textColor="#FFFFFF"
+            android:textSize="26sp"
+            android:textStyle="bold" />
+
+        <!-- Function Buttons Group -->
+        <TextView
+            android:layout_width="60dp"
+            android:layout_height="wrap_content"
+            android:background="#20FFFFFF"
+            android:gravity="center"
+            android:padding="2dp"
+            android:text="功能"
+            android:textColor="#FFFFDD"
+            android:textSize="10sp"
+            android:textStyle="bold" />
+
+        <!-- Reset Button -->
+        <Button
+            android:id="@+id/btnReset"
+            android:layout_width="60dp"
+            android:layout_height="38dp"
+            android:layout_marginTop="5dp"
+            android:layout_marginBottom="4dp"
+            android:background="#FF9800"
+            android:elevation="2dp"
+            android:text="重置"
+            android:textColor="#FFFFFF"
+            android:textSize="11sp"
+            android:textStyle="bold" />
+
+        <!-- Auto Center Toggle Button -->
+        <Button
+            android:id="@+id/btnAutoCenter"
+            android:layout_width="60dp"
+            android:layout_height="38dp"
+            android:layout_marginBottom="4dp"
+            android:background="#4CAF50"
+            android:elevation="2dp"
+            android:text="居中"
+            android:textColor="#FFFFFF"
+            android:textSize="11sp"
+            android:textStyle="bold" />
+
+        <!-- Scale Calibration Button -->
+        <Button
+            android:id="@+id/btnScaleCalibration"
+            android:layout_width="60dp"
+            android:layout_height="38dp"
+            android:layout_marginBottom="4dp"
+            android:background="#9C27B0"
+            android:elevation="2dp"
+            android:text="尺度"
+            android:textColor="#FFFFFF"
+            android:textSize="11sp"
+            android:textStyle="bold" />
+
+        <!-- Generate 2D Map Button -->
+        <Button
+            android:id="@+id/btnGenerate2DMap"
+            android:layout_width="60dp"
+            android:layout_height="38dp"
+            android:background="#FF6B00"
+            android:elevation="2dp"
+            android:text="2D图"
+            android:textColor="#FFFFFF"
+            android:textSize="11sp"
+            android:textStyle="bold" />
+
+        </LinearLayout>
+
+    </ScrollView>
+
+    <!-- Top Info Bar -->
+    <TextView
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_alignParentTop="true"
+        android:layout_centerHorizontal="true"
+        android:layout_marginTop="10dp"
+        android:background="#DD000000"
+        android:elevation="4dp"
+        android:padding="8dp"
+        android:paddingLeft="16dp"
+        android:paddingRight="16dp"
+        android:text="🗺️ 3D 地图"
+        android:textAlignment="center"
+        android:textColor="#FFFFFF"
+        android:textSize="14sp"
+        android:textStyle="bold" />
+
+</RelativeLayout>

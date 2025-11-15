@@ -4,7 +4,6 @@
 #include <opencv2/imgcodecs/imgcodecs.hpp>
 #include <time.h>
 #include "Plane.h"
-#include "Process.h"
 
 
 #include <android/log.h>
@@ -46,7 +45,7 @@ void txt_2_bin(){
 }
 
 cv::Point2f Camera2Pixel(cv::Mat poseCamera,cv::Mat mk){
-    return Point2f(
+    return cv::Point2f(
             poseCamera.at<float>(0,0)/poseCamera.at<float>(2,0)*mk.at<float>(0,0)+mk.at<float>(0,2),
             poseCamera.at<float>(1,0)/poseCamera.at<float>(2,0)*mk.at<float>(1,1)+mk.at<float>(1,2)
     );
@@ -69,7 +68,7 @@ Java_com_example_ys_orbtest_OrbTest_CVTest(JNIEnv *env, jobject instance, jlong 
     {
         LOGI("First frame - SLAM system loading voc and calib data...");
 //        SLAM = new ORB_SLAM2::System("/sdcard/Download/SLAM/VOC/ORBvoc.bin","/sdcard/Download/SLAM/Calibration/mi6.yaml",ORB_SLAM2::System::MONOCULAR,false);
-        SLAM = new ORB_SLAM2::System("/storage/emulated/0/SLAM/VOC/ORBvoc.bin","/storage/emulated/0/SLAM/Calibration/mi6.yaml",ORB_SLAM2::System::MONOCULAR,false);
+        SLAM = new ORB_SLAM2::System("/storage/emulated/0/SLAM/VOC/ORBvoc.bin","/storage/emulated/0/SLAM/Calibration/honor70.yaml",ORB_SLAM2::System::MONOCULAR,false);  // ✅ 切换到 Honor 70
         LOGI("SLAM system loaded voc and calib data.");
     }
 
@@ -155,7 +154,7 @@ Java_com_example_ys_orbtest_OrbTest_CVTest(JNIEnv *env, jobject instance, jlong 
 //                  LOGE("Point's world pose is %f %f %f",pos.x,pos.y,pos.z );
                 }
             }
-            LOGI("all map points size %d", allmappoints.size());
+            LOGI("all map points size %zu", allmappoints.size());
             std::vector<cv::Point2f> projectedPoints;
             cv::projectPoints(allmappoints, rVec, tVec, SLAM->mpTracker->mK, SLAM->mpTracker->mDistCoef, projectedPoints);
             for (size_t j = 0; j < projectedPoints.size(); ++j) {
@@ -319,5 +318,10 @@ extern "C" JNIEXPORT jint JNICALL
 Java_com_example_ys_orbtest_OrbTest_GetSLAMstate(JNIEnv* env, jobject thiz) {
     int state = SLAM->GetTrackingState();
     return state;
+}
+
+extern "C" JNIEXPORT jlong JNICALL
+Java_com_example_ys_orbtest_OrbTest_GetSLAMSystemPtr(JNIEnv* env, jobject thiz) {
+    return reinterpret_cast<jlong>(SLAM);
 }
 

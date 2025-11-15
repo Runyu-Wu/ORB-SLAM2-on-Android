@@ -1,0 +1,47 @@
+%YAML:1.0
+
+#--------------------------------------------------------------------------------------------
+# Camera Parameters for Honor 70, SCALED to 640x480 resolution
+#--------------------------------------------------------------------------------------------
+
+# Camera calibration and distortion parameters (OpenCV standard)
+Camera.fx: 615.54
+Camera.fy: 459.62
+Camera.cx: 305.74
+Camera.cy: 248.02
+
+# Distortion parameters do not change with scaling
+Camera.k1: -0.02662083
+Camera.k2: 0.00349406
+Camera.p1: 0.00030982
+Camera.p2: 0.00058461
+Camera.k3: -0.03382864
+
+# Camera resolution for processing
+Camera.width: 640
+Camera.height: 480
+
+#--------------------------------------------------------------------------------------------
+# ORB Extractor Parameters - 减少特征点提升渲染速度
+#--------------------------------------------------------------------------------------------
+Camera.fps: 30.0
+Camera.RGB: 1
+ORBextractor.nFeatures: 800    # ✅ 减少特征点 (加快渲染显示)
+ORBextractor.scaleFactor: 1.2
+ORBextractor.nLevels: 8        # 保持原值 (不影响渲染)
+ORBextractor.iniThFAST: 20     # 保持原值
+ORBextractor.minThFAST: 7      # 保持原值
+
+#--------------------------------------------------------------------------------------------
+# Viewer Parameters
+#--------------------------------------------------------------------------------------------
+Viewer.KeyFrameSize: 0.05
+Viewer.KeyFrameLineWidth: 1
+Viewer.GraphLineWidth: 0.9
+Viewer.PointSize: 2
+Viewer.CameraSize: 0.08
+Viewer.CameraLineWidth: 3
+Viewer.ViewpointX: 0
+Viewer.ViewpointY: -0.7
+Viewer.ViewpointZ: -1.8
+Viewer.ViewpointF: 500

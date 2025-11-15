@@ -19,7 +19,7 @@
 */
 
 #include "Viewer.h"
-//#include <pangolin/pangolin.h>
+#include "PangolinWrapper.h"
 
 #include <mutex>
 

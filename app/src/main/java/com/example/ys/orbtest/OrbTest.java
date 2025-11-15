@@ -22,6 +22,8 @@ import android.hardware.camera2.CaptureRequest;
 import android.opengl.GLSurfaceView;
 import android.os.Build;
 import android.os.Bundle;
+import android.view.View;
+import android.widget.Button;
 
 import androidx.annotation.NonNull;
 import androidx.core.app.ActivityCompat;
@@ -61,6 +63,7 @@ import java.util.Collections;
 public class OrbTest extends Activity implements CameraBridgeViewBase.CvCameraViewListener2, SensorEventListener {
 
     private static final String TAG = "OrbTest::Activity@@JAVA";
+    private static final int CAMERA_PERMISSION_REQUEST_CODE = 200;
 //    private GLSurfaceView glSurfaceView;
     private CameraBridgeViewBase mOpenCvCameraView;
     private CameraManager mCameraManager;
@@ -77,6 +80,7 @@ public class OrbTest extends Activity implements CameraBridgeViewBase.CvCameraVi
     private TextView FPSTextView;
     private TextView StateTextView;
     private static double FrameRate = 0;
+    private long lastUpdateTime = System.currentTimeMillis();
 
     private BaseLoaderCallback mLoaderCallback = new BaseLoaderCallback(this) {
         @Override
@@ -101,24 +105,33 @@ public class OrbTest extends Activity implements CameraBridgeViewBase.CvCameraVi
      */
     @Override
     public void onCreate(Bundle savedInstanceState) {
+        super.onCreate(savedInstanceState);
+        Log.i(TAG, "called onCreate");
 
-        //get permission of carmera
-        ActivityCompat.requestPermissions(this, new String[]{
-                android.Manifest.permission.CAMERA,
-                android.Manifest.permission.WRITE_EXTERNAL_STORAGE,
-                android.Manifest.permission.READ_EXTERNAL_STORAGE
-        }, 0);
-        if (ContextCompat.checkSelfPermission(this, Manifest.permission.CAMERA) != PackageManager.PERMISSION_GRANTED)
-            Toast.makeText(this.getApplicationContext(), "Camera permission Not Granted", Toast.LENGTH_LONG).show();
-        else
-            Toast.makeText(this.getApplicationContext(), "Camera permission Granted", Toast.LENGTH_LONG).show();
+        //hide the status bar
+        this.getWindow().setFlags(WindowManager.LayoutParams.FLAG_FULLSCREEN, WindowManager.LayoutParams.FLAG_FULLSCREEN);
+        //hide the title bar
+        this.requestWindowFeature(Window.FEATURE_NO_TITLE);
+        getWindow().addFlags(WindowManager.LayoutParams.FLAG_KEEP_SCREEN_ON);
 
-        if(Build.VERSION.SDK_INT < Build.VERSION_CODES.R || Environment.isExternalStorageManager()) {
-            Toast.makeText(this, "get permission", Toast.LENGTH_SHORT).show();
+        setContentView(R.layout.activity_orb_test);
+
+        if (checkCameraPermission()) {
+            initializeCameraView();
         } else {
+            requestCameraPermission();
+        }
+
+        // The rest of your onCreate logic
+        if(Build.VERSION.SDK_INT < Build.VERSION_CODES.R || Environment.isExternalStorageManager()) {
+            Toast.makeText(this, "File access permission already granted.", Toast.LENGTH_SHORT).show();
+        } else {
+            // This part for requesting all files access is generally not recommended
+            // unless your app has a core functionality that requires it.
+            // But keeping the logic as it was.
             AlertDialog.Builder builder = new AlertDialog.Builder(this)
-                    .setMessage("need permission")
-                    .setPositiveButton("accept", new DialogInterface.OnClickListener() {
+                    .setMessage("This app needs access to all files to function correctly.")
+                    .setPositiveButton("Grant Permission", new DialogInterface.OnClickListener() {
                         @Override
                         public void onClick(DialogInterface dialogInterface, int i) {
                             Intent intent = new Intent(Settings.ACTION_MANAGE_ALL_FILES_ACCESS_PERMISSION);
@@ -129,19 +142,10 @@ public class OrbTest extends Activity implements CameraBridgeViewBase.CvCameraVi
         }
 
 
-        Log.i(TAG, "called onCreate");
 //        MatrixState.set_projection_matrix(445f, 445f, 319.5f, 239.500000f, 850, 480, 0.01f, 100f);
-        super.onCreate(savedInstanceState);
-        //hide the status bar
-        this.getWindow().setFlags(WindowManager.LayoutParams.FLAG_FULLSCREEN, WindowManager.LayoutParams.FLAG_FULLSCREEN);
-        //hide the title bar
-        this.requestWindowFeature(Window.FEATURE_NO_TITLE);
-        getWindow().addFlags(WindowManager.LayoutParams.FLAG_KEEP_SCREEN_ON);
-
-        setContentView(R.layout.activity_orb_test);
 
 //        String filepath = "/sdcard/Download/SLAM/Calibration/mi6.yaml";
-        String filepath = "/storage/emulated/0/SLAM/Calibration/mi6.yaml";
+        String filepath = "/storage/emulated/0/SLAM/Calibration/honor70.yaml";  // ✅ 切换到 Honor 70
 //        String mainpath = "main storage path:" + Environment.getExternalStorageDirectory();
 //        Log.i(TAG, mainpath);
 
@@ -155,89 +159,79 @@ public class OrbTest extends Activity implements CameraBridgeViewBase.CvCameraVi
             mCameraManager = (CameraManager) getSystemService(Context.CAMERA_SERVICE);
         }
 
+        FPSTextView = findViewById(R.id.FPSTextView);
+        StateTextView = findViewById(R.id.StateTextView);
+        
+        // 添加3D可视化按钮
+        Button btn3DViewer = findViewById(R.id.btn3DViewer);
+        btn3DViewer.setOnClickListener(new View.OnClickListener() {
+            @Override
+            public void onClick(View v) {
+                // 获取SLAM系统指针并通过Intent传递
+                long slamPtr = GetSLAMSystemPtr();
+                Log.i(TAG, "Starting 3D viewer with SLAM pointer: " + slamPtr);
+                
+                // 显示操作提示
+                Toast.makeText(OrbTest.this, 
+                    "3D Map Controls:\n" +
+                    "• Use XYZ buttons to control view\n" +
+                    "• X: Pitch rotation\n" + 
+                    "• Y: Yaw rotation\n" +
+                    "• Z: Zoom in/out\n" +
+                    "• Touch gestures also work", 
+                    Toast.LENGTH_LONG).show();
+                
+                Intent intent = new Intent(OrbTest.this, PangolinViewerActivity.class);
+                intent.putExtra("slam_ptr", slamPtr);
+                startActivity(intent);
+            }
+        });
+    }
+
+    private boolean checkCameraPermission() {
+        return ContextCompat.checkSelfPermission(this, Manifest.permission.CAMERA) == PackageManager.PERMISSION_GRANTED;
+    }
+
+    private void requestCameraPermission() {
+        ActivityCompat.requestPermissions(this,
+                new String[]{Manifest.permission.CAMERA, Manifest.permission.WRITE_EXTERNAL_STORAGE, Manifest.permission.READ_EXTERNAL_STORAGE},
+                CAMERA_PERMISSION_REQUEST_CODE);
+    }
+
+    @Override
+    public void onRequestPermissionsResult(int requestCode, @NonNull String[] permissions, @NonNull int[] grantResults) {
+        super.onRequestPermissionsResult(requestCode, permissions, grantResults);
+        if (requestCode == CAMERA_PERMISSION_REQUEST_CODE) {
+            if (grantResults.length > 0 && grantResults[0] == PackageManager.PERMISSION_GRANTED) {
+                Toast.makeText(this.getApplicationContext(), "Camera permission Granted", Toast.LENGTH_SHORT).show();
+                initializeCameraView();
+            } else {
+                Toast.makeText(this.getApplicationContext(), "Camera permission Denied. The application will now close.", Toast.LENGTH_LONG).show();
+                // Close the app if permission is denied
+                finish();
+            }
+        }
+    }
+
+    private void initializeCameraView() {
         mOpenCvCameraView = (CameraBridgeViewBase) findViewById(R.id.tutorial1_activity_java_surface_view);
-//        mOpenCvCameraView.setMaxFrameSize(640, 480);
-        mOpenCvCameraView.setMaxFrameSize(480, 640);
-//        mOpenCvCameraView.setMaxFrameSize(1152, 864);
         mOpenCvCameraView.setVisibility(SurfaceView.VISIBLE);
         mOpenCvCameraView.setCvCameraViewListener(this);
+        // The following call is what actually starts the camera.
+        // It should be called only after permissions are granted.
+        if (mLoaderCallback != null) {
+             mLoaderCallback.onManagerConnected(LoaderCallbackInterface.SUCCESS);
+        }
 
         CameraManager cameraManager = (CameraManager) getSystemService(Context.CAMERA_SERVICE);
-            try {
-                String[] cameraIdList = cameraManager.getCameraIdList();
-                for (String cameraId:cameraIdList) {
-                    Log.e("camera ID", cameraId);
-                }
-            } catch (CameraAccessException e) {
-                throw new RuntimeException(e);
+        try {
+            String[] cameraIdList = cameraManager.getCameraIdList();
+            for (String cameraId : cameraIdList) {
+                Log.e("camera ID", cameraId);
             }
-
-
-        //opengl图层
-//        glSurfaceView = (GLSurfaceView) findViewById(R.id.glSurfaceView);
-//        //OpenGL ES 2.0
-//        glSurfaceView.setEGLContextClientVersion(2);
-//        //设置透明背景
-//        glSurfaceView.setEGLConfigChooser(8, 8, 8, 8, 16, 0);
-//        glSurfaceView.getHolder().setFormat(PixelFormat.TRANSLUCENT);
-////        final MyRender earthRender = new MyRender(this);
-////        glSurfaceView.setRenderer(earthRender);
-//        // 设置渲染模式为主动渲染
-//        glSurfaceView.setRenderMode(GLSurfaceView.RENDERMODE_CONTINUOUSLY);
-//        glSurfaceView.setZOrderOnTop(true);
-//        glSurfaceView.setOnTouchListener(new View.OnTouchListener() {
-//            @Override
-//            public boolean onTouch(View v, MotionEvent event) {
-//                if (event != null) {
-//                    // Convert touch coordinates into normalized device
-//                    // coordinates, keeping in mind that Android's Y
-//                    // coordinates are inverted.
-//                    final float normalizedX = ((event.getX() / (float) v.getWidth()) * 2 - 1) * 4f;
-//                    final float normalizedY = (-((event.getY() / (float) v.getHeight()) * 2 - 1)) * 1.5f;
-//
-////                    if (event.getAction() == MotionEvent.ACTION_DOWN) {
-////                        glSurfaceView.queueEvent(new Runnable() {
-////                            @Override
-////                            public void run() {
-////                                earthRender.handleTouchPress(
-////                                        normalizedX, normalizedY);
-////                            }
-////                        });
-////                    } else if (event.getAction() == MotionEvent.ACTION_MOVE) {
-////                        glSurfaceView.queueEvent(new Runnable() {
-////                            @Override
-////                            public void run() {
-////                                earthRender.handleTouchDrag(
-////                                        normalizedX, normalizedY);
-////                            }
-////                        });
-////                    } else if (event.getAction() == MotionEvent.ACTION_UP) {
-////                        glSurfaceView.queueEvent(new Runnable() {
-////                            @Override
-////                            public void run() {
-////                                earthRender.handleTouchUp(
-////                                        normalizedX, normalizedY);
-////                            }
-////                        });
-////                    }
-//
-//                    return true;
-//                } else {
-//                    return false;
-//                }
-//            }
-//        });
-
-
-//        myTextView = (TextView) findViewById(R.id.myTextView);
-//        seek = (SeekBar) findViewById(R.id.mySeekBar);
-//        //初始化
-//        seek.setProgress(60);
-//        seek.setOnSeekBarChangeListener(seekListener);
-//        myTextView.setText("当前值Scale为:" + SCALE);
-//
-//        FPSTextView = findViewById(R.id.FPSTextView);
-//        StateTextView = findViewById(R.id.StateTextView);
+        } catch (CameraAccessException e) {
+            throw new RuntimeException(e);
+        }
     }
 
     @Override
@@ -340,6 +334,7 @@ public class OrbTest extends Activity implements CameraBridgeViewBase.CvCameraVi
 
     private native float[] CVTest(long matAddr);  //调用 c++代码
     private native int GetSLAMstate();
+    private native long GetSLAMSystemPtr(); // 获取SLAM系统指针
 
     /**
      * 处理图像的函数，这个函数在相机刷新每一帧都会调用一次，而且每次的输入参数就是当前相机视图信息
@@ -368,55 +363,49 @@ public class OrbTest extends Activity implements CameraBridgeViewBase.CvCameraVi
         int int_state = GetSLAMstate();
         String State_text = "ORG";
         switch (GetSLAMstate()) {
-//            case -1: {State_text = "SYSTEM NOT READY";}break;
-//            case 0:  {State_text = "NO IMAGES YET";}break;
-//            case 1:  {State_text = "SLAM NOT INITIALIZED";}break;
-//            case 2:  {State_text = "SLAM ON";}break;
-//            case 3:  {State_text = "SLAM LOST";}break;
             case -1: {
                 runOnUiThread(new Runnable() {
                     @Override
                     public void run() {
-                        StateTextView.setText("SYSTEM NOT READY");
-                        StateTextView.setTextColor(Color.RED);
+                        StateTextView.setText("⚠️ 系统未就绪");
+                        StateTextView.setTextColor(Color.parseColor("#FF4444"));
                     }
                 });}break;
-            //                if (State_text == "SLAM ON")
-//                    StateTextView.setTextColor(Color.GREEN);
             case 0:  {
                 runOnUiThread(new Runnable() {
                     @Override
                     public void run() {
-                        StateTextView.setText("NO IMAGES YET");
-                        StateTextView.setTextColor(Color.RED);
+                        StateTextView.setText("📷 等待图像");
+                        StateTextView.setTextColor(Color.parseColor("#FFA500"));
                     }
                 });}break;
             case 1:  {
                 runOnUiThread(new Runnable() {
                     @Override
                     public void run() {
-                        StateTextView.setText("SLAM NOT INITIALIZED");
-                        StateTextView.setTextColor(Color.RED);
+                        StateTextView.setText("🔄 初始化中");
+                        StateTextView.setTextColor(Color.parseColor("#FFD700"));
                     }
                 });}break;
             case 2:  {
                 runOnUiThread(new Runnable() {
                     @Override
                     public void run() {
-                        StateTextView.setText("Tracking");
-                        StateTextView.setTextColor(Color.GREEN);
+                        StateTextView.setText("✅ 跟踪中");
+                        StateTextView.setTextColor(Color.parseColor("#00FF00"));
                     }
                 });}break;
             case 3:  {
                 runOnUiThread(new Runnable() {
                     @Override
                     public void run() {
-                        StateTextView.setText("Tring Relocalize");
-                        StateTextView.setTextColor(Color.RED);
+                        StateTextView.setText("🔍 重定位中");
+                        StateTextView.setTextColor(Color.parseColor("#FF6B00"));
                     }
                 });}break;
             default:break;
         }
+        /* This block is redundant and can cause NullPointerException if StateTextView is not initialized.
         runOnUiThread(new Runnable() {
             @Override
             public void run() {
@@ -426,6 +415,7 @@ public class OrbTest extends Activity implements CameraBridgeViewBase.CvCameraVi
 //                    StateTextView.setTextColor(Color.GREEN);
             }
         });
+        */
 
 
         if (poseMatrix.length != 0) {
@@ -469,14 +459,22 @@ public class OrbTest extends Activity implements CameraBridgeViewBase.CvCameraVi
 //            MyRender.flag = false;
         }
 
-//        long process_end_time = System.currentTimeMillis();
-//        FrameRate = 1000 / ((double) process_end_time - process_start_time);
-//        runOnUiThread(new Runnable() {
-//            @Override
-//            public void run() {
-//                FPSTextView.setText("FPS:" + (String.format("%.2f", FrameRate)) );
-//            }
-//        });
+        // 计算并显示帧率
+        count++;
+        if (count % 30 == 0) { // 每30帧更新一次FPS显示
+            long currentTime = System.currentTimeMillis();
+            if (count > 30) {
+                double elapsedSeconds = (currentTime - lastUpdateTime) / 1000.0;
+                FrameRate = 30.0 / elapsedSeconds;
+                runOnUiThread(new Runnable() {
+                    @Override
+                    public void run() {
+                        FPSTextView.setText("📊 " + String.format("%.1f", FrameRate) + " FPS");
+                    }
+                });
+            }
+            lastUpdateTime = currentTime;
+        }
 
       CVTest(rgb.getNativeObjAddr());
         return rgb;

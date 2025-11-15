@@ -1,6 +1,7 @@
 package org.opencv.android;
 
 import java.util.List;
+import java.util.ArrayList;
 
 import android.content.Context;
 import android.graphics.ImageFormat;
@@ -145,9 +146,42 @@ public class JavaCameraView extends CameraBridgeViewBase implements PreviewCallb
                     /* Select the size that fits surface considering maximum size allowed */
                     Size frameSize = calculateCameraFrameSize(sizes, new JavaCameraSizeAccessor(), width, height);
 
+                    // BEGIN custom downscale logic: clamp to <=1280 width, prefer 16:9
+                    android.hardware.Camera.Size chosen = null;
+                    double targetRatio = 16.0 / 9.0;
+                    int maxWidth = 1280;
+                    int maxHeight = 720; // paired for 16:9
+                    double bestScore = Double.MAX_VALUE;
+                    for (android.hardware.Camera.Size s : sizes) {
+                        if (s.width <= maxWidth && s.height <= maxHeight) {
+                            double r = (double) s.width / (double) s.height;
+                            double ratioDiff = Math.abs(r - targetRatio);
+                            // score: ratio diff first, then negative area (prefer larger), then closeness to maxWidth
+                            double area = s.width * s.height;
+                            double score = ratioDiff * 1000 - area; // lower better
+                            if (score < bestScore) {
+                                bestScore = score;
+                                chosen = s;
+                            }
+                        }
+                    }
+                    if (chosen == null) {
+                        // fallback: pick the smallest size above constraints to avoid huge 1080p
+                        for (android.hardware.Camera.Size s : sizes) {
+                            if (chosen == null || (s.width * s.height) < (chosen.width * chosen.height)) {
+                                chosen = s;
+                            }
+                        }
+                        Log.w(TAG, "No size <=1280x720 found, fallback to smallest available: " + chosen.width + "x" + chosen.height);
+                    } else {
+                        Log.i(TAG, "Forced preview size selection <=1280x720: " + chosen.width + "x" + chosen.height);
+                    }
+                    // Override frameSize with chosen
+                    frameSize = new Size(chosen.width, chosen.height);
                     params.setPreviewFormat(ImageFormat.NV21);
-                    Log.d(TAG, "Set preview size to " + Integer.valueOf((int)frameSize.width) + "x" + Integer.valueOf((int)frameSize.height));
+                    Log.d(TAG, "Set preview size to " + (int)frameSize.width + "x" + (int)frameSize.height);
                     params.setPreviewSize((int)frameSize.width, (int)frameSize.height);
+                    // END custom logic
 
                     if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.ICE_CREAM_SANDWICH && !android.os.Build.MODEL.equals("GT-I9100"))
                         params.setRecordingHint(true);

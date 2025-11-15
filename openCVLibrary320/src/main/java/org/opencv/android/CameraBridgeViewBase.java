@@ -46,6 +46,8 @@ public abstract class CameraBridgeViewBase extends SurfaceView implements Surfac
     protected int mMaxHeight;
     protected int mMaxWidth;
     protected float mScale = 0;
+    // If true, always fit the frame fully inside the view (letterbox if aspect ratios differ)
+    private boolean mForceFit = false;
     protected int mPreviewFormat = RGBA;
     protected int mCameraIndex = CAMERA_ID_ANY;
     protected boolean mEnabled;
@@ -417,18 +419,43 @@ public abstract class CameraBridgeViewBase extends SurfaceView implements Surfac
                 if (BuildConfig.DEBUG)
                     Log.d(TAG, "mStretch value: " + mScale);
 
-                if (mScale != 0) {
-                    canvas.drawBitmap(mCacheBitmap, new Rect(0,0,mCacheBitmap.getWidth(), mCacheBitmap.getHeight()),
-                         new Rect((int)((canvas.getWidth() - mScale*mCacheBitmap.getWidth()) / 2),
-                         (int)((canvas.getHeight() - mScale*mCacheBitmap.getHeight()) / 2),
-                         (int)((canvas.getWidth() - mScale*mCacheBitmap.getWidth()) / 2 + mScale*mCacheBitmap.getWidth()),
-                         (int)((canvas.getHeight() - mScale*mCacheBitmap.getHeight()) / 2 + mScale*mCacheBitmap.getHeight())), null);
+                // Determine effective scale: priority 1 = mScale if set by layout MATCH_PARENT logic
+                float effectiveScale = mScale;
+                // If force fit requested OR frame larger than canvas, compute fit scale
+                if (mForceFit || effectiveScale == 0) {
+                    boolean largerThanCanvas = mCacheBitmap.getWidth() > canvas.getWidth() || mCacheBitmap.getHeight() > canvas.getHeight();
+                    if (mForceFit || largerThanCanvas) {
+                        float sx = (float) canvas.getWidth() / (float) mCacheBitmap.getWidth();
+                        float sy = (float) canvas.getHeight() / (float) mCacheBitmap.getHeight();
+                        float fitScale = Math.min(sx, sy); // letterbox fit
+                        // Avoid upscaling if not forcing and frame already smaller (keep original pixel mapping)
+                        if (mForceFit || fitScale < 1.0f) {
+                            effectiveScale = fitScale;
+                        }
+                    }
+                }
+
+                if (effectiveScale != 0 && Math.abs(effectiveScale - 1.0f) > 1e-3) {
+                    int dstW = (int)(effectiveScale * mCacheBitmap.getWidth());
+                    int dstH = (int)(effectiveScale * mCacheBitmap.getHeight());
+                    int left = (canvas.getWidth() - dstW)/2;
+                    int top  = (canvas.getHeight() - dstH)/2;
+                    canvas.drawBitmap(
+                        mCacheBitmap,
+                        new Rect(0,0,mCacheBitmap.getWidth(), mCacheBitmap.getHeight()),
+                        new Rect(left, top, left+dstW, top+dstH),
+                        null
+                    );
                 } else {
-                     canvas.drawBitmap(mCacheBitmap, new Rect(0,0,mCacheBitmap.getWidth(), mCacheBitmap.getHeight()),
-                         new Rect((canvas.getWidth() - mCacheBitmap.getWidth()) / 2,
-                         (canvas.getHeight() - mCacheBitmap.getHeight()) / 2,
-                         (canvas.getWidth() - mCacheBitmap.getWidth()) / 2 + mCacheBitmap.getWidth(),
-                         (canvas.getHeight() - mCacheBitmap.getHeight()) / 2 + mCacheBitmap.getHeight()), null);
+                    // Draw 1:1 centered (may crop if bitmap larger than canvas but not forcing fit)
+                    int left = (canvas.getWidth() - mCacheBitmap.getWidth()) / 2;
+                    int top  = (canvas.getHeight() - mCacheBitmap.getHeight()) / 2;
+                    canvas.drawBitmap(
+                        mCacheBitmap,
+                        new Rect(0,0,mCacheBitmap.getWidth(), mCacheBitmap.getHeight()),
+                        new Rect(left, top, left + mCacheBitmap.getWidth(), top + mCacheBitmap.getHeight()),
+                        null
+                    );
                 }
 
                 if (mFpsMeter != null) {
@@ -438,6 +465,14 @@ public abstract class CameraBridgeViewBase extends SurfaceView implements Surfac
                 getHolder().unlockCanvasAndPost(canvas);
             }
         }
+    }
+
+    /**
+     * Force always fitting the camera frame wholly inside the view (adding letterbox bars when aspect ratios differ).
+     * Call this before start camera (e.g. after view inflation).
+     */
+    public void setForceFit(boolean enable) {
+        mForceFit = enable;
     }
 
     /**

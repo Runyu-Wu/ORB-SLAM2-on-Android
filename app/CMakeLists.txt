@@ -4,6 +4,7 @@
 # Sets the minimum version of CMake required to build the native library.
 
 cmake_minimum_required(VERSION 3.4.1)
+project(ORBSLAM2)
 
 SET(CMAKE_BUILD_TYPE Release)
 
@@ -22,6 +23,13 @@ find_library( # Sets the name of the path variable.
               # you want CMake to locate.
               log )
 
+# Find OpenGL ES libraries for 3D visualization
+find_library(GLESv2_LIB GLESv2)
+find_library(EGL_LIB EGL)
+
+# Disable Pangolin for now to avoid compilation issues
+add_definitions(-DNO_PANGOLIN)
+
 # Specifies libraries CMake should link to your target library. You
 # can link multiple libraries, such as libraries you define in this
 # build script, prebuilt third-party libraries, or system libraries.
@@ -34,7 +42,6 @@ ${PROJECT_SOURCE_DIR}/src/main/cpp/ORB/include
 ${PROJECT_SOURCE_DIR}/src/main/cpp/ORB/
 ${PROJECT_SOURCE_DIR}/src/main/cpp/Eigen/
 ${PROJECT_SOURCE_DIR}/src/main/cpp/Eigen/src
-
 )
 
 
@@ -158,27 +165,58 @@ add_library(ORBSLAM2
     #src/main/cpp/ORB/src/Viewer.cc
 )
 
-add_library(native-lib
-    SHARED
-    src/main/cpp/native-lib.cpp
-    src/main/cpp/Plane.cpp
-    src/main/cpp/Frame.cpp
-    src/main/cpp/Marker.cpp
-    src/main/cpp/Process.cpp
-    src/main/cpp/Camera.cpp
- )
+add_library( native-lib
+        SHARED
+        src/main/cpp/native-lib.cpp
+        src/main/cpp/Plane.cpp
+        src/main/cpp/pangolin_viewer_simple_fixed.cpp
+        src/main/cpp/grid_map_generator.cpp
+)
 
 target_link_libraries(ORBSLAM2
                         DBoW2
-                        g2o
-                       ${EIGEN3_LIBS})
+                        g2o)
 
 # Set the location of the OpenCV 3.2.0 builts
 # (STL type: c++_static, Android ABI: arm64-v8a, release and debug modes)
 # OpenCV 3.2.0 prebuilts for Android with LLVM C++ runtime available for download
 # on: https://github.com/maximaging/opencv-3.2.0-android-prebuilts.git
 #set(OpenCV_DIR /home/dev/workspace/repositories/opencv-3.2.0-android-prebuilts.git/opencv-3.2.0-android-25-arm64-v8a/${CMAKE_BUILD_TYPE})
-set(OpenCV_DIR /home/leador/opencv-4.5.3/OpenCV-android-sdk/sdk/native/jni/abi-arm64-v8a)
+#set(OpenCV_DIR /home/leador/opencv-4.5.3/OpenCV-android-sdk/sdk/native/jni/abi-arm64-v8a)
+# set(OpenCV_DIR ${PROJECT_SOURCE_DIR}/../openCVLibrary320/src/main/jni)
+# 不再使用硬编码的 Windows 盘符路径；改为自动探测本仓库中已解压的 OpenCV Android SDK。
+
+# 允许通过 -DOpenCV_DIR=... 外部传入（例如在 Gradle externalNativeBuild.cmake.arguments 中添加）。
+if(NOT OpenCV_DIR)
+    # 项目结构：
+    #   g:/opencv-4.9.0-android-sdk/...
+    #   g:/opencv-3.4.15-android-sdk/...
+    #   g:/ORB-SLAM2-based-AR-on-Android-master/app (PROJECT_SOURCE_DIR)
+    # 所以从 app 目录到新版 SDK 的相对路径是 ../../opencv-4.9.0-android-sdk/...
+
+    # 同时也保留上一版写法（假设有人把 opencv-* 目录挪进了项目根）。
+    set(_CANDIDATE_PATHS
+        "${PROJECT_SOURCE_DIR}/../opencv-4.9.0-android-sdk/OpenCV-android-sdk/sdk/native/jni"
+        "${PROJECT_SOURCE_DIR}/../opencv-3.4.15-android-sdk/OpenCV-android-sdk/sdk/native/jni"
+        "${PROJECT_SOURCE_DIR}/../../opencv-4.9.0-android-sdk/OpenCV-android-sdk/sdk/native/jni"
+        "${PROJECT_SOURCE_DIR}/../../opencv-3.4.15-android-sdk/OpenCV-android-sdk/sdk/native/jni"
+    )
+
+    foreach(_p IN LISTS _CANDIDATE_PATHS)
+        if(EXISTS "${_p}/OpenCVConfig.cmake")
+            set(OpenCV_DIR "${_p}" CACHE PATH "Auto-detected OpenCV Android SDK path" FORCE)
+            break()
+        endif()
+    endforeach()
+
+    if(NOT OpenCV_DIR)
+        message(WARNING "未找到可用的 OpenCV Android SDK。请手动指定 -DOpenCV_DIR=路径 到包含 OpenCVConfig.cmake 的 jni 目录。")
+    endif()
+endif()
+
+if(OpenCV_DIR)
+    message(STATUS "Using OpenCV_DIR='${OpenCV_DIR}'")
+endif()
 
 # Retrieve OpenCV_INCLUDE_DIRS and OpenCV_LIBS variables from OpenCVConfig.cmake
 find_package(OpenCV REQUIRED)
@@ -198,4 +236,8 @@ target_link_libraries( # Specifies the target library.
                        ORBSLAM2
 
                        # Links the target library to opencv static libs
-                       ${OpenCV_LIBS})
+                       ${OpenCV_LIBS}
+                       
+                       # OpenGL ES libraries for 3D visualization
+                       ${GLESv2_LIB}
+                       ${EGL_LIB})

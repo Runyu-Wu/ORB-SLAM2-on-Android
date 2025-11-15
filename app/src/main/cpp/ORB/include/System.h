@@ -121,6 +121,9 @@ public:
     int GetTrackingState();
     std::vector<MapPoint*> GetTrackedMapPoints();
     std::vector<cv::KeyPoint> GetTrackedKeyPointsUn();
+    
+    // Get all map points for visualization
+    std::vector<MapPoint*> GetAllMapPoints();
 
     Tracking* mpTracker;
 private:
